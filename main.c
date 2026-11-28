@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/28 13:31:26 by timbert          ###   ########.fr       */
+/*   Updated: 2026/11/28 20:10:10 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,14 @@
 
 int	main(int argc , char **argv)
 {
-	// double  disorder;
+	 double  disorder;
 	// int	nb_args;
 	t_count count;
 	
 	// nb_args = how_many_args(argv) * 10;
-    // disorder = 0;
+	 disorder = 0;
 	if (!argv[1] || argc == 1)
 			return 0;
-
-    // disorder = calculate_disorder(*list);      
-	//
 	t_stack	stack_a; 
 	t_stack	stack_b;
 
@@ -41,6 +38,8 @@ int	main(int argc , char **argv)
 		error("there are duplicates");
 		return (0);	
 	}
+	disorder = calculate_disorder(&stack_a);
+	printf("the disorder is of magnitude %f\n",disorder);
 	//from_args_to_list(argv, &stack_a);
 	// t_node	*test_a;
 	// t_node	*test_b;

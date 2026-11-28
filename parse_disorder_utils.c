@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/11/28 13:44:40 by timbert          ###   ########.fr       */
+/*   Updated: 2026/11/28 20:06:36 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -245,25 +245,28 @@ int	from_args_to_list(char **argv, t_stack *stack)
 	get_rank(stack);
 }
 
-// double	calculate_disorder(t_list *list)
-// {
-// 	double	mistakes;
-// 	double	total_pairs;
-// 	t_list	*dup_list;
+double	calculate_disorder(t_stack *stack_a)
+{
+	double	mistakes;
+	double	total_pairs;
+	t_node	*stack_a_node;
+	t_node	*stack_a_node_bis;
 
-//         mistakes = 0;
-//         total_pairs = 0;
-//         while(list->next != NULL)
-//         {
-//                 dup_list = list->next;
-//                 while (dup_list->next != NULL)
-//                 {
-//                         if (list->value > dup_list->value)
-//                                 mistakes++;
-//                         dup_list = dup_list->next;
-//                         total_pairs++;
-//                 }
-//                 list = list->next;
-//         }
-//         return (mistakes / total_pairs);
-// }
+        mistakes = 0;
+        total_pairs = 0;
+	stack_a_node = stack_a->head;
+
+        while(stack_a_node->next != NULL)
+        {
+                stack_a_node_bis = stack_a_node->next;
+                while (stack_a_node_bis->next != NULL)
+                {
+                        if (stack_a_node->value > stack_a_node_bis->value)
+                                mistakes++;
+                        stack_a_node_bis = stack_a_node_bis->next;
+                        total_pairs++;
+                }
+                stack_a_node = stack_a_node->next;
+        }
+        return (mistakes / total_pairs);
+}
