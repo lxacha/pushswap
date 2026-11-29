@@ -1,33 +1,22 @@
 TODO :
 _______________________________________________________________________
-// OK ?
+// OK 
+
 
 // A vérifier
-- "If no parameters are specified, the program must not display anything and give the prompt back." => OK
+- "45 12 7 14" => chiffres en string return error ?
+- 
 
 TODO :
 
-X fonction get_max (add with get_min into get_min_max.c (+ is_bottom ?)) + récupérer rank 
-X include count
+- Message d'erreur doit toujours être "Error"
+- en cas de duplicate ou de nb > INT_MAX || < INT_MIN => leaks mémoire
+
+- funct tri spécial 3 nbs
+- funct is_it_sort
+- algo adaptative en fonction du disorder
+- 
 
 typedef enum ?
-fonction error() ?
+
 ________________________________________________________________________
-BUTTERFLY :
------------
-X get_ranks OK
-V taille chunks (NEED TESTS POUR OPTI)
-
-while (stack_a->head != NULL)
-while (i < end)
-déterminer start ; end ; mid (= taille chunk / 2)
-start = 0 & end = start + taille chunk
-
-rotate until stack_a->head between start et end
-if > mid => envoyer en haut de b ; si < mid => envoyer en bas
-i++
-
-quand i = end
-    => re-boucle avec start = end puis end = start + size
-
-une fois stack_a vide => get_max(stack_a) & (ra/rra) + pa

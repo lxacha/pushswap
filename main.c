@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/29 03:43:22 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/11/29 21:26:37 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,15 @@ int	main(int argc , char **argv)
 	if (is_there_duplicates(&stack_a) == TRUE)
 	{
 		error("there are duplicates");
-		return (0);	
+		return (0);
 	}
 	disorder = calculate_disorder(&stack_a);
 	printf("the disorder is of magnitude %f\n",disorder);
 	//from_args_to_list(argv, &stack_a);
 	// t_node	*test_a;
 	// t_node	*test_b;
-	
-	medium_algo(&stack_a, &stack_b, &count);
+	adptative_algo(disorder, &stack_a, &stack_b, &count);
+	// medium_algo(&stack_a, &stack_b, &count);
 	// simple_algo(&stack_a, &stack_b, &count);
 	// test_a = stack_a.head;
 	calcul_total_ops(&count);
@@ -57,5 +57,6 @@ int	main(int argc , char **argv)
 	// }
 	printf("Tête : %d\nQueue : %d\nTaille : %d\n\n", stack_a.head->value, stack_a.tail->value, stack_a.size);
 	printf("Count :\n sa : %d\n sb : %d\n ss : %d\n pa : %d\n pb : %d\n ra : %d\n rb : %d\n rr : %d\n rra : %d\n rrb : %d\n rrr : %d\nTotal : %d\n", count.sa, count.sb, count.ss, count.pa, count.pb, count.ra, count.rb, count.rr, count.rra, count.rrb, count.rrr, count.total);
+	printf("the disorder is of magnitude %f\n",disorder);
 	free_all(&stack_a);
 }

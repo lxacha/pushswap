@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:39:07 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/28 12:51:04 by timbert          ###   ########.fr       */
+/*   Updated: 2026/11/29 19:32:01 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,28 +86,28 @@ int	is_bottom(t_node *node, t_stack *stack)
 	return (0);
 }
 
-int	is_bottom_range(t_stack *stack, int min, int max)
-{
-	t_node	*tmp;
-	int		i;
-	int		j;
+// int	is_bottom_range(t_stack *stack, int min, int max)
+// {
+// 	t_node	*tmp;
+// 	int		i;
+// 	int		j;
 
-	i = 0;
-	j = 1;
-	tmp = stack->head;
-	while (tmp != NULL && tmp->rank <= min && tmp->rank >= max)
-	{
-		tmp = tmp->next;
-		i++;
-	}
-	tmp = stack->tail;
-	while (tmp != NULL && tmp->rank <= min && tmp->rank >= max)
-	{
-		tmp = tmp->prev;
-		j++;
-	}
-	if (j < i)
-		return (1);
-	else
-		return (0);
-}
+// 	i = 0;
+// 	j = 1;
+// 	tmp = stack->head;
+// 	while (tmp != NULL && !(tmp->rank >= min && tmp->rank <= max))
+// 	{
+// 		tmp = tmp->next;
+// 		i++;
+// 	}
+// 	tmp = stack->tail;
+// 	while (tmp != NULL && !(tmp->rank >= min && tmp->rank <= max))
+// 	{
+// 		tmp = tmp->prev;
+// 		j++;
+// 	}
+// 	if (j < i)
+// 		return (1);
+// 	else
+// 		return (0);
+// }
