@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/11/28 20:06:36 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/11/29 03:48:12 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -256,10 +256,10 @@ double	calculate_disorder(t_stack *stack_a)
         total_pairs = 0;
 	stack_a_node = stack_a->head;
 
-        while(stack_a_node->next != NULL)
+        while(stack_a_node)
         {
                 stack_a_node_bis = stack_a_node->next;
-                while (stack_a_node_bis->next != NULL)
+                while (stack_a_node_bis)
                 {
                         if (stack_a_node->value > stack_a_node_bis->value)
                                 mistakes++;
