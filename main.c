@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/29 21:26:37 by timbert          ###   ########.fr       */
+/*   Updated: 2026/11/30 15:31:35 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,10 @@ int	main(int argc , char **argv)
 	//from_args_to_list(argv, &stack_a);
 	// t_node	*test_a;
 	// t_node	*test_b;
-	adptative_algo(disorder, &stack_a, &stack_b, &count);
-	// medium_algo(&stack_a, &stack_b, &count);
-	// simple_algo(&stack_a, &stack_b, &count);
+	//adptative_algo(disorder, &stack_a, &stack_b, &count);
+	//simple_algo(&stack_a, &stack_b, &count);
+	//medium_algo(&stack_a, &stack_b, &count);
+	complex_algo(&stack_a, &stack_b, &count);	
 	// test_a = stack_a.head;
 	calcul_total_ops(&count);
 	printf("Stack A :\n");
