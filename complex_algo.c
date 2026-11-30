@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/11/30 19:01:41 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:05:57 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		ind_min++;
 		tmp_max = get_max(stack_a);
 	}
-	tmp_max = get_max(stack_b)
+	tmp_max = get_max(stack_b);
 	//while (tmp)
 	//stack_b = stack_a;
 	//printf("%d est le rank de %d\n", a->rank, a->value);
