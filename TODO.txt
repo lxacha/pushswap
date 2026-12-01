@@ -12,11 +12,15 @@ TODO :
 - Message d'erreur doit toujours être "Error"
 - en cas de duplicate ou de nb > INT_MAX || < INT_MIN => leaks mémoire
 
-- funct tri spécial 3 nbs
-- funct is_it_sort
-- algo adaptative en fonction du disorder
-- 
+X funct tri spécial 3 nbs
+X funct is_it_sort
+X algo adaptative en fonction du disorder
+
 
 typedef enum ?
 
 ________________________________________________________________________
+
+rajouter int pour afficher ou non toute operations.
+compiler makefile + ft_printf
+faire bench
