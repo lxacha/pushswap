@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/02 18:55:00 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:13:30 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		{
 			tmp_min = get_min(stack_a);
 			n = get_position(tmp_min, stack_a);
-			if (n <= get_len_stack(stack_a) / 2)
+			if (n <= (get_len_stack(stack_a) + 1) / 2)
 				ra(stack_a, 1, count);	
 			else
 				rra(stack_a, 1, count);
