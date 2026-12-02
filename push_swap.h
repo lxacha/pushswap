@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/02 19:01:53 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:53:50 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,10 +100,6 @@ char		*re_process(char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 void		error(char *a);
-
-int	*print_stack(t_stack *stack);
-int	*print_ranks(t_stack *stack);
-
 
 void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 double		calculate_disorder(t_stack *stack_a);
