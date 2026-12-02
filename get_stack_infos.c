@@ -6,11 +6,26 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:39:07 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/29 19:32:01 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/02 18:52:35 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	get_len_stack(t_stack *stack)
+{
+	int	i;
+	i = 0;
+	t_node	*tmp;
+
+	tmp = stack->head;
+	while (tmp)
+	{
+		tmp = tmp->next;
+		i++;
+	}
+	return  (i);
+}
 
 int	get_position(t_node *node, t_stack *stack)
 {

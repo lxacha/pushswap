@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/30 13:28:30 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:01:53 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ int			get_position(t_node *node, t_stack *stack);
 void		get_rank(t_stack *stack);
 t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
+int		get_len_stack(t_stack *stack);
+// get_len_stack a supprimer :stack_a->size ou stack_b->size,
 int			is_bottom(t_node *min, t_stack *stack);
 // int			is_bottom_range(t_stack *stack, int min, int max);
 void		calcul_total_ops(t_count *count);

@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/02 17:39:46 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:55:00 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,16 +61,25 @@ void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	int	*list_ranks;
 	t_node	*tmp_max;
 	int	ind_min;
+	int	n;
+	t_node	*tmp_min;
 
 	ind_min = 1;
+	n = 0;
 //	list = print_stack(stack_a);
 //	list_ranks = print_ranks(stack_a);
 	tmp_max = get_max(stack_a);
+	tmp_min = get_min(stack_a); 
 	while (tmp_max)
 	{		
 		while(stack_a->head->rank != ind_min)
 		{
-			ra(stack_a, 1, count);	
+			tmp_min = get_min(stack_a);
+			n = get_position(tmp_min, stack_a);
+			if (n <= get_len_stack(stack_a) / 2)
+				ra(stack_a, 1, count);	
+			else
+				rra(stack_a, 1, count);
 		}
 		pb(stack_a, stack_b, count);
 		//get_rank(stack_a);
