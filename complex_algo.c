@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/03 19:41:48 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:07:09 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,13 @@ void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 				}
 				tmp_max--;
 				stack_a->head = stack_a->head->next;
-			}	
+			}
+			tmp_max = get_max(stack_a);
+			if (get_max(stack_a) == get_min(stack_a))
+			{
+				stack_a->head->prev->next = NULL;
+				break;
+			}
 			tmp_min = get_min(stack_a);
 			n = get_position(tmp_min, stack_a);
 			if (n <= (get_len_stack(stack_a) + 1) / 2)
@@ -66,6 +72,7 @@ void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 				if (stack_a->head->prev)
 				{
 					stack_a->head->prev->next = stack_a->head->next;
+					
 				}		
 				rra(stack_a, 1, count);
 			}
@@ -75,7 +82,8 @@ void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		tmp_max = get_max(stack_a);
 	}
 	tmp_max = get_max(stack_b);
-	stack_a->head = save_max_head;
+	if (save_max_head)
+		stack_a->head = save_max_head;
 	while (tmp_max)
 	{	
 		pa(stack_b, stack_a, count);
