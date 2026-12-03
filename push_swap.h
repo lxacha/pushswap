@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/02 20:53:50 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:37:37 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ void		error(char *a);
 
 void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 double		calculate_disorder(t_stack *stack_a);
+t_node	*get_last(t_stack *stack);
 
 // int	*linked_to_list(t_list **a, int nb_args);
 // t_list	*from_args_to_list(char **argv);
