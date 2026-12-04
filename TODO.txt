@@ -9,7 +9,7 @@ _______________________________________________________________________
 
 TODO :
 
-- Message d'erreur doit toujours être "Error"
+- Message d'erreur doit toujours être "Error" & sortir sur fd 2
 - en cas de duplicate ou de nb > INT_MAX || < INT_MIN => leaks mémoire
 
 X funct tri spécial 3 nbs

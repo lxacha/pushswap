@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/01 18:43:37 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:34:21 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,27 @@
 
 int	main(int argc , char **argv)
 {
-	 double  disorder;
-	// int	nb_args;
-	t_count count;
-	
-	// nb_args = how_many_args(argv) * 10;
-	 disorder = 0;
-	if (!argv[1] || argc == 1)
-			return 0;
+	double	disorder;
+	t_count	count;
 	t_stack	stack_a; 
 	t_stack	stack_b;
+	t_flags	flags;
+	int		skip_args;
 
+	flags = (t_flags){ALGO_ADAPTIVE, 0, 0};
+	skip_args = parse_flags(argv, &flags);
+	if (skip_args == -1)
+	{
+		error("error");
+		return (0);
+	}
+	disorder = 0;
+	if (!argv[1] || argc == 1)
+		return 0;
 	stack_a = (t_stack){NULL, NULL, 0};
 	stack_b = (t_stack){NULL, NULL, 0};
 	count = (t_count){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-	if (from_args_to_list(argv, &stack_a) == TRUE)
+	if (from_args_to_list(argv + skip_args, &stack_a) == TRUE)
 	{
 		error("error");
 		return (0);
