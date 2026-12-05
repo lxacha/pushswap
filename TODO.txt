@@ -14,6 +14,5 @@ TODO :
 
 ________________________________________________________________________
 
-rajouter int pour afficher ou non toute operations.
+TOO_MANY_LINES in medium_algo.c
 compiler makefile + ft_printf
-faire bench

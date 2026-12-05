@@ -6,42 +6,41 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:40:04 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/28 12:03:44 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 19:02:54 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rra(t_stack *stack_a, int i, t_count *count)
+void	rra(t_stack *stack_a, t_count *count)
 {
 	if (stack_a->head->next != NULL)
 	{
 		push_front(pop_back(stack_a), stack_a);
-		if (i > 0)
-		{
+		count->rra++;
+		if (count->print == 1)
 			printf("rra\n");
-			count->rra++;
-		}
 	}
 }
 
-void	rrb(t_stack *stack_b, int i, t_count *count)
+void	rrb(t_stack *stack_b, t_count *count)
 {
 	if (stack_b->head->next != NULL)
 	{
 		push_front(pop_back(stack_b), stack_b);
-		if (i > 0)
-		{
+		count->rrb++;
+		if (count->print == 1)
 			printf("rrb\n");
-			count->rrb++;
-		}
 	}
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	rra(stack_a, 0, count);
-	rrb(stack_b, 0, count);
-	printf("rrr\n");
+	if (stack_a->head->next != NULL)
+		push_front(pop_back(stack_a), stack_a);
+	if (stack_b->head->next != NULL)
+		push_front(pop_back(stack_b), stack_b);
 	count->rr++;
+	if (count->print == 1)
+		printf("rrr\n");
 }

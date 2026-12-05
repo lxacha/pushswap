@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:37:59 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 14:34:57 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 18:48:45 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ t_node	*new_node(int nb, t_stack *stack)
 }
 
 // A SUPPRIMER ?
-int	is_duplicate(t_stack *stack, t_node *new) 
+int	is_duplicate(t_stack *stack, t_node *new)
 {
 	t_node	*node;
 

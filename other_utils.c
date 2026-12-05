@@ -6,15 +6,15 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:08:11 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 15:20:24 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 19:15:24 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static	int ft_strcmp(char *s1, char *s2)
+static int	ft_strcmp(char *s1, char *s2)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (s1[i] || s2[i])
@@ -26,7 +26,7 @@ static	int ft_strcmp(char *s1, char *s2)
 	return (0);
 }
 
-static	int read_flag(char *arg, t_flags *flags)
+static int	read_flag(char *arg, t_flags *flags)
 {
 	if (ft_strcmp(arg, "--bench") == 0)
 	{
@@ -52,7 +52,7 @@ static	int read_flag(char *arg, t_flags *flags)
 
 int	parse_flags(char **argv, t_flags *flags)
 {
-	int i;
+	int	i;
 
 	i = 1;
 	while (argv[i] && argv[i][0] == '-' && argv[i][1] == '-')
@@ -64,33 +64,20 @@ int	parse_flags(char **argv, t_flags *flags)
 	return (i - 1);
 }
 
-double	choose_algo(t_flags *flags, t_stack *stack_a, t_stack *stack_b, t_count *count) //rajouter int bench + OPERATIONS
+void	choose_algo(t_flags *flags, t_stack *stack_a,
+		t_stack *stack_b, t_count *count)
 {
 	double	disorder;
 
 	disorder = calculate_disorder(stack_a);
 	if (flags->algo == ALGO_SIMPLE)
-	{
-		printf("Simple :\n");
 		simple_algo(stack_a, stack_b, count);
-	}
 	else if (flags->algo == ALGO_MEDIUM)
-	{
-		printf("Medium :\n");
 		medium_algo(stack_a, stack_b, count);
-	}
-	else if (flags->algo == ALGO_COMPLEX)
-	{
-		printf("Complex :\n");
-		complex_algo(stack_a, stack_b, count);
-	}
+	//else if (flags->algo == ALGO_COMPLEX)
+	//	complex_algo(stack_a, stack_b, count);
 	else
-	{
-		printf("Adaptive :\n");
-		adaptive_algo(disorder, stack_a, stack_b, count);
-	}
-	printf("the disorder is of magnitude %f\n",disorder);
-	return (disorder);
+		adaptive_algo(stack_a, stack_b, count);
 }
 
 //void	bench

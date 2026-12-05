@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 14:19:30 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 19:18:54 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ typedef struct s_count
 	int	rrb;
 	int	rrr;
 	int	total;
+	int	print;
 }	t_count;
 
 typedef enum e_algo
@@ -76,14 +77,14 @@ void		push_front(t_node *node, t_stack *stack);
 void		push_back(t_node *node, t_stack *stack);
 void		pa(t_stack *stack_b, t_stack *stack_a, t_count *count);
 void		pb(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		ra(t_stack *stack_a, int i, t_count *count);
-void		rb(t_stack *stack_b, int i, t_count *count);
+void		ra(t_stack *stack_a, t_count *count);
+void		rb(t_stack *stack_b, t_count *count);
 void		rr(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		rra(t_stack *stack_a, int i, t_count *count);
-void		rrb(t_stack *stack_b, int i, t_count *count);
+void		rra(t_stack *stack_a, t_count *count);
+void		rrb(t_stack *stack_b, t_count *count);
 void		rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		sa(t_stack *stack_a, int i, t_count *count);
-void		sb(t_stack *stack_b, int i, t_count *count);
+void		sa(t_stack *stack_a, t_count *count);
+void		sb(t_stack *stack_b, t_count *count);
 void		ss(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		free_all(t_stack *stack);
 t_node		*new_node(int nb, t_stack *stack);
@@ -95,11 +96,11 @@ int			is_bottom(t_node *min, t_stack *stack);
 // int			is_bottom_range(t_stack *stack, int min, int max);
 void		calcul_total_ops(t_count *count);
 void		three_nb_a(t_stack *stack, t_count *count);
-void		three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count);
+//void		three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count);
 int			is_unsorted(t_stack *stack);
 void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void 		adaptive_algo(double disorder, t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 int			parse_flags(char **argv, t_flags *flags);
 long long	ft_atoi(const char *nptr);
 int			how_many_args(char **argv);
@@ -110,13 +111,13 @@ char		*re_process(char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 void		error(char *a);
-double		choose_algo(t_flags *flags, t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		choose_algo(t_flags *flags, t_stack *stack_a,
+				t_stack *stack_b, t_count *count);
 
-int	*print_stack(t_stack *stack);
-int	*print_ranks(t_stack *stack);
+int			*print_stack(t_stack *stack);
+int			*print_ranks(t_stack *stack);
 
-
-void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 double		calculate_disorder(t_stack *stack_a);
 
 // int	*linked_to_list(t_list **a, int nb_args);
