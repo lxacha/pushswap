@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:05:03 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/29 19:48:17 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 14:34:05 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,11 @@
 void	three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count)
 {
 	{
-		if (!(stack_b->head->value > stack_b->head->next->value && stack_b->head->next->value > stack_b->tail->value))
+		if (!(stack_b->head->value > stack_b->head->next->value
+				&& stack_b->head->next->value > stack_b->tail->value))
 		{
-			if (stack_b->head->next->value > stack_b->head->value && stack_b->head->value > stack_b->tail->value)
+			if (stack_b->head->next->value > stack_b->head->value
+				&& stack_b->head->value > stack_b->tail->value)
 				sb(stack_b, 1, count);
 			else if (stack_b->head->next->value > stack_b->head->value)
 				rb(stack_b, 1, count);
@@ -43,9 +45,11 @@ void	three_nb_a(t_stack *stack, t_count *count)
 	}
 	else
 	{
-		if (!(stack->head->value < stack->head->next->value && stack->head->next->value < stack->tail->value))
+		if (!(stack->head->value < stack->head->next->value
+				&& stack->head->next->value < stack->tail->value))
 		{
-			if (stack->head->value > stack->head->next->value && stack->tail->value > stack->head->value)
+			if (stack->head->value > stack->head->next->value
+				&& stack->tail->value > stack->head->value)
 				sa(stack, 1, count);
 			else if (stack->head->value > stack->head->next->value)
 				ra(stack, 1, count);

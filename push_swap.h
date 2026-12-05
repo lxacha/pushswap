@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/04 16:33:06 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 14:19:30 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,16 +58,15 @@ typedef struct s_count
 
 typedef enum e_algo
 {
-	ALGO_SIMPLE,
-	ALGO_MEDIUM,
-	ALGO_COMPLEX,
-	ALGO_ADAPTIVE
+	ALGO_SIMPLE = 1,
+	ALGO_MEDIUM = 2,
+	ALGO_COMPLEX = 3,
+	ALGO_ADAPTIVE = 4
 }	t_algo;
 
 typedef struct s_flags
 {
 	t_algo	algo;
-	int		set_algo;
 	int		bench;
 }	t_flags;
 
@@ -105,13 +104,13 @@ int			parse_flags(char **argv, t_flags *flags);
 long long	ft_atoi(const char *nptr);
 int			how_many_args(char **argv);
 int			skip_shit(char *argv);
-int			how_many_args(char **argv);
 int			ft_strlen(char *a);
 int			atoi_stop(const char *a);
 char		*re_process(char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 void		error(char *a);
+double		choose_algo(t_flags *flags, t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 int	*print_stack(t_stack *stack);
 int	*print_ranks(t_stack *stack);
