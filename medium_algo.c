@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:15:36 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 19:08:30 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 19:40:29 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,44 +22,46 @@ static int	size_chunk(t_stack *stack)
 	return (sqrt * 2);
 }
 
+static void	core_butterfly(t_stack *stack_a, t_stack *stack_b,
+	t_count *count, t_chunk *chunk)
+{
+	if (stack_a->head->rank >= chunk->start
+		&& stack_a->head->rank <= chunk->end)
+	{
+		pb(stack_a, stack_b, count);
+		chunk->nb_push++;
+		if (stack_b->head->rank < chunk->mid)
+		{
+			if (stack_a->head != NULL && !(stack_a->head->rank >= chunk->start
+					&& stack_a->head->rank <= chunk->end))
+				rr(stack_a, stack_b, count);
+			else
+				rb(stack_b, count);
+		}
+	}
+	else
+		ra(stack_a, count);
+}
+
 static void	build_butterfly(t_stack *stack_a, t_stack *stack_b,
 	t_count *count, int size)
 {
-	int	start;
-	int	end;
-	int	mid;
-	int	i;
+	t_chunk	chunk;
 
-	i = 1;
+	chunk = (t_chunk){0, 0, 0, 1};
 	while (stack_a->head != NULL)
 	{
-		start = i;
-		end = start + size;
-		mid = start + size / 2;
-		while (i <= end && stack_a->head != NULL)
-		{
-			if (stack_a->head->rank >= start && stack_a->head->rank <= end)
-			{
-				pb(stack_a, stack_b, count);
-				i++;
-				if (stack_b->head->rank < mid)
-				{
-					if (stack_a->head != NULL && !(stack_a->head->rank >= start
-							&& stack_a->head->rank <= end))
-						rr(stack_a, stack_b, count);
-					else
-						rb(stack_b, count);
-				}
-			}
-			else
-				ra(stack_a, count);
-		}
+		chunk.start = chunk.nb_push;
+		chunk.end = chunk.start + size;
+		chunk.mid = chunk.start + size / 2;
+		while (chunk.nb_push <= chunk.end && stack_a->head != NULL)
+			core_butterfly(stack_a, stack_b, count, &chunk);
 	}
 }
 
 void	medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	t_node	*tmp;	
+	t_node	*tmp;
 	int		size;
 
 	if (is_unsorted(stack_a))

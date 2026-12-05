@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 19:18:54 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/05 19:39:53 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,14 @@ typedef struct s_flags
 	int		bench;
 }	t_flags;
 
+typedef struct s_chunk
+{
+	int start;
+	int mid;
+	int end;
+	int nb_push;
+}	t_chunk;
+
 t_node		*pop_back(t_stack *stack);
 t_node		*pop_front(t_stack *stack);
 void		push_front(t_node *node, t_stack *stack);
@@ -93,7 +101,7 @@ void		get_rank(t_stack *stack);
 t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
 int			is_bottom(t_node *min, t_stack *stack);
-// int			is_bottom_range(t_stack *stack, int min, int max);
+// int		is_bottom_range(t_stack *stack, int min, int max);
 void		calcul_total_ops(t_count *count);
 void		three_nb_a(t_stack *stack, t_count *count);
 //void		three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count);
