@@ -3,34 +3,56 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: leolefeb <leolefeb@student.42.fr>          +#+  +:+       +#+         #
+#    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/11/23 21:03:23 by leolefeb         ###   ########.fr        #
+#    Updated: 2026/12/06 23:08:58 by timbert          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
+NAME    = push_swap
+
 CC      = cc
 CFLAGS  = -Wall -Werror -Wextra
-NAME    = push_swap.a
 
-SOURCES = push_swap.c
+FT_DPRINTF_DIR = ft_dprintf
+FT_DPRINTF	   = $(FT_DPRINTF_DIR)/libftdprintf.a
+
+SOURCES = algo_adaptive.c\
+		  algo_complex.c\
+		  algo_medium.c\
+		  algo_simple.c\
+		  bench.c\
+		  flags.c\
+		  ops_push.c\
+		  ops_rotate.c\
+		  ops_rrotate.c\
+		  ops_swap.c\
+		  push_swap.c\
+		  utils_algo.c\
+		  utils_nodes.c\
+		  utils_ops.c\
+		  utils_parse_disorder.c\
+		  utils_stack.c
 
 OBJECTS = $(SOURCES:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJECTS)
-	ar rcs $(NAME) $(OBJECTS)
+	$(MAKE) -C $(FT_DPRINTF_DIR)
+	$(CC) $(CFLAGS) $(OBJECTS) $(FT_DPRINTF) -o $(NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c
+	$(CC) $(CFLAGS) -I$(FT_DPRINTF_DIR) -c $< -o $@
 
 clean:
 	rm -f $(OBJECTS)
+	$(MAKE) -C $(FT_DPRINTF_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
+	$(MAKE) -C $(FT_DPRINTF_DIR) fclean
 
 re: fclean all
 

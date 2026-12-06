@@ -10,22 +10,17 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
-int	print_nb(long nbr)
+int	print_unsigned(unsigned int nbr, int fd)
 {
 	int		count;
 	char	c;
 
 	count = 0;
-	if (nbr < 0)
-	{
-		nbr = -nbr;
-		count += write(1, "-", 1);
-	}
 	if (nbr > 9)
-		count += print_nb((nbr / 10));
+		count = print_unsigned((nbr / 10), fd);
 	c = (nbr % 10) + '0';
-	write (1, &c, 1);
+	write(fd, &c, 1);
 	return (count + 1);
 }

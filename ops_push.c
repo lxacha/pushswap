@@ -1,18 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_char.c                                       :+:      :+:    :+:   */
+/*   ops_push.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 19:38:50 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/06 19:37:04 by timbert          ###   ########.fr       */
+/*   Created: 2026/11/24 13:40:01 by timbert           #+#    #+#             */
+/*   Updated: 2026/12/07 00:36:28 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "push_swap.h"
 
-int	print_char(char c)
+void	pa(t_stack *stack_b, t_stack *stack_a, t_count *count)
 {
-	return (write (1, &c, 1));
+	push_front(pop_front(stack_b), stack_a);
+	count->pa++;
+	ft_dprintf(1, "pa\n");
+}
+
+void	pb(t_stack *stack_a, t_stack *stack_b, t_count *count)
+{
+	push_front(pop_front(stack_a), stack_b);
+	count->pb++;
+	ft_dprintf(1, "pb\n");
 }

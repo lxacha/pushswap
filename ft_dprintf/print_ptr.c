@@ -1,26 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_nb.c                                         :+:      :+:    :+:   */
+/*   print_hexa.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/03 00:20:50 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/03 00:20:50 by timbert          ###   ########.fr       */
+/*   Created: 2026/11/03 00:20:46 by timbert           #+#    #+#             */
+/*   Updated: 2026/11/03 00:20:46 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
-int	print_unsigned(unsigned int nbr)
+int	print_ptr(unsigned long nbr, char *base, int fd)
 {
-	int		count;
-	char	c;
+	int	count;
 
 	count = 0;
-	if (nbr > 9)
-		count = print_unsigned(nbr / 10);
-	c = (nbr % 10) + '0';
-	write(1, &c, 1);
-	return (count + 1);
+	if (!nbr)
+		return (write (fd, "(nil)", 5));
+	else
+	{
+		count += write(fd, "0x", 2);
+		count += print_hexa(nbr, base, fd);
+		return (count);
+	}
 }

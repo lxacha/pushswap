@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   medium_algo.c                                      :+:      :+:    :+:   */
+/*   algo_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:15:36 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 19:40:29 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 23:37:50 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,11 @@ static void	core_butterfly(t_stack *stack_a, t_stack *stack_b,
 					&& stack_a->head->rank <= chunk->end))
 				rr(stack_a, stack_b, count);
 			else
-				rb(stack_b, count);
+				rb(stack_b, 1, count);
 		}
 	}
 	else
-		ra(stack_a, count);
+		ra(stack_a, 1, count);
 }
 
 static void	build_butterfly(t_stack *stack_a, t_stack *stack_b,
@@ -77,10 +77,10 @@ void	medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 				tmp = get_max(stack_b);
 				if (is_bottom(tmp, stack_b))
 					while (tmp != stack_b->head)
-						rrb(stack_b, count);
+						rrb(stack_b, 1, count);
 				else
 					while (tmp != stack_b->head)
-						rb(stack_b, count);
+						rb(stack_b, 1, count);
 				pa(stack_b, stack_a, count);
 			}
 		}

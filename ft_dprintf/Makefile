@@ -1,9 +1,9 @@
-NAME	= libftprintf.a
+NAME	= libftdprintf.a
 
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 
-SRCS	=	ft_printf.c\
+SRCS	=	ft_dprintf.c\
 			print_char.c\
 			print_str.c\
 			print_nb.c\

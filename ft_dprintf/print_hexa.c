@@ -10,19 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
-int	print_ptr(unsigned long nbr, char *base)
+int	print_hexa(unsigned long nbr, char *base, int fd)
 {
 	int	count;
 
 	count = 0;
-	if (!nbr)
-		return (write (1, "(nil)", 5));
-	else
-	{
-		count += write(1, "0x", 2);
-		count += print_hexa(nbr, base);
-		return (count);
-	}
+	if (nbr >= 16)
+		count = print_hexa(nbr / 16, base, fd);
+	write (fd, &base[nbr % 16], 1);
+	return (count + 1);
 }

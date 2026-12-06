@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 01:35:22 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/07 00:31:03 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,21 +34,17 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 
 	stack_a = (t_stack){NULL, NULL, 0};
 	stack_b = (t_stack){NULL, NULL, 0};
-	count = (t_count){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+	count = (t_count){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 	if (from_args_to_list(argv + skip_args, &stack_a) == TRUE)
 		return (error(&stack_a));
 	if (is_there_duplicates(&stack_a) == TRUE)
 		return (error(&stack_a));
 	disorder = calculate_disorder(&stack_a);
+	choose_algo(flags, &stack_a, &stack_b, &count);
 	if (flags->bench == 1)
-	{
-		count.print = 0;
-		choose_algo(flags, &stack_a, &stack_b, &count);
 		print_bench(flags, &count, disorder);
-	}
-	else
-		choose_algo(flags, &stack_a, &stack_b, &count);
-	free_all(&stack_a);
+	free_all_nodes(&stack_a);
+	return (1);
 }
 
 int	main(int argc, char **argv)
@@ -60,10 +56,10 @@ int	main(int argc, char **argv)
 	skip_args = parse_flags(argv, &flags);
 	if (skip_args == -1)
 	{
-		printf("Error\n");
+		ft_dprintf(2, "Error\n");
 		return (0);
 	}
-	if (!argv[1] || argc == 1)
+	if (argc <= skip_args + 1)
 		return (0);
 	base_algo(argv, skip_args, &flags);
 }

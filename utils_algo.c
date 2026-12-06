@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_utils.c                                       :+:      :+:    :+:   */
+/*   utils_algo.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:05:03 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 01:45:12 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 23:40:35 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	three_nb_a(t_stack *stack, t_count *count)
 	else if (stack->size == 2)
 	{
 		if (stack->head->value > stack->tail->value)
-			sa(stack, count);
+			sa(stack, 1, count);
 	}
 	else
 	{
@@ -28,13 +28,13 @@ void	three_nb_a(t_stack *stack, t_count *count)
 		{
 			if (stack->head->value > stack->head->next->value
 				&& stack->tail->value > stack->head->value)
-				sa(stack, count);
+				sa(stack, 1, count);
 			else if (stack->head->value > stack->head->next->value)
-				ra(stack, count);
+				ra(stack, 1, count);
 			else
-				rra(stack, count);
+				rra(stack, 1, count);
 			if (stack->head->value > stack->head->next->value)
-				sa(stack, count);
+				sa(stack, 1, count);
 		}
 	}
 }

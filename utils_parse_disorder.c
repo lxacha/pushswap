@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_disorder_utils.c                             :+:      :+:    :+:   */
+/*   utils_parse_disorder.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/06 01:27:47 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 23:24:58 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	error(t_stack *stack_a)
 {
-	printf("Error\n");
-	free_all(stack_a);
+	ft_dprintf(2, "Error\n");
+	free_all_nodes(stack_a);
 	return (0);
 }
 
@@ -135,34 +135,6 @@ int	how_many_args(char **argv)
 	return number_of_valid_args;
 }
 
-// t_list	*create_node(int value)
-// {
-// 	t_list *new_node = malloc(sizeof(t_list));
-// 	if (new_node == NULL)
-// 		return (t_list *)NULL;
-// 	new_node->value = value;
-// 	new_node->next = NULL;
-// 	return (new_node);
-// }
-// // linked list = appends to new node the desired content
-// void	append_to_node(t_list **cursor, int value)
-// {
-// 	t_list *new_node = create_node(value);
-
-// 	if (*cursor == NULL) {
-// 		*cursor = new_node;
-// 		return;
-// 	}
-
-// 	t_list *current = *cursor;
-// 	while (current->next != NULL)
-// 	{
-// 		current = current->next;
-// 	}
-// 	current->next = new_node;
-// }
-// manage if head not declared head = new_node with value inside otherwise value is stored to next
-
 int	atoi_stop(const char *a)
 {
 	int		i;
@@ -210,9 +182,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 	int		index;
 	char	*saved;
 	char	*save_saved;
-	int	first_iteration_or_nah;
 
-	first_iteration_or_nah = TRUE;
 	index = 1;
 	while (argv[index])
 	{

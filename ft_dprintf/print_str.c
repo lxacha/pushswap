@@ -1,29 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
+/*   print_str.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 13:40:01 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 19:00:40 by timbert          ###   ########.fr       */
+/*   Created: 2026/11/02 19:40:37 by timbert           #+#    #+#             */
+/*   Updated: 2026/12/06 22:53:34 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "ft_dprintf.h"
 
-void	pa(t_stack *stack_b, t_stack *stack_a, t_count *count)
+int	print_str(char *str, int fd)
 {
-	push_front(pop_front(stack_b), stack_a);
-	count->pa++;
-	if (count->print == 1)
-		printf("pa\n");
-}
+	int		i;
+	int		count;
 
-void	pb(t_stack *stack_a, t_stack *stack_b, t_count *count)
-{
-	push_front(pop_front(stack_a), stack_b);
-	count->pb++;
-	if (count->print == 1)
-		printf("pb\n");
+	i = 0;
+	count = 0;
+	if (!str)
+		count = write (fd, "(null)", 6);
+	else
+	{
+		while (str[i])
+		{
+			count += write (fd, &str[i], 1);
+			i++;
+		}
+	}
+	return (count);
 }
