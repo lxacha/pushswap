@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 19:39:53 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:00:38 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,7 @@ int			atoi_stop(const char *a);
 char		*re_process(char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
-void		error(char *a);
+int			error(t_stack *stack_a);
 void		choose_algo(t_flags *flags, t_stack *stack_a,
 				t_stack *stack_b, t_count *count);
 

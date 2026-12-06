@@ -6,15 +6,17 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/01 15:44:33 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:27:47 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    error(char *a)
+int	error(t_stack *stack_a)
 {
-        printf("%s\n",a);
+	printf("Error\n");
+	free_all(stack_a);
+	return (0);
 }
 
 int     is_there_duplicates(t_stack *stack_a)
@@ -216,7 +218,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 	{
 		if (skip_shit(argv[index]) == TRUE)
 			return (TRUE);
-		if (ft_atoi(argv[index]) >= 2147483647 || ft_atoi(argv[index]) <= -2147483648)
+		if (ft_atoi(argv[index]) > 2147483647 || ft_atoi(argv[index]) < -2147483648)
 			return (TRUE);
 		push_back(new_node(ft_atoi(argv[index]), stack), stack);
 		saved = re_process(argv[index]);
