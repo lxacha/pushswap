@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 01:00:38 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:40:08 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,10 @@ typedef struct s_flags
 
 typedef struct s_chunk
 {
-	int start;
-	int mid;
-	int end;
-	int nb_push;
+	int	start;
+	int	mid;
+	int	end;
+	int	nb_push;
 }	t_chunk;
 
 t_node		*pop_back(t_stack *stack);
@@ -102,7 +102,6 @@ t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
 int			is_bottom(t_node *min, t_stack *stack);
 // int		is_bottom_range(t_stack *stack, int min, int max);
-void		calcul_total_ops(t_count *count);
 void		three_nb_a(t_stack *stack, t_count *count);
 //void		three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count);
 int			is_unsorted(t_stack *stack);
@@ -110,6 +109,8 @@ void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 int			parse_flags(char **argv, t_flags *flags);
+void		print_bench(t_flags *flags, t_count *count, double disorder);
+
 long long	ft_atoi(const char *nptr);
 int			how_many_args(char **argv);
 int			skip_shit(char *argv);
@@ -119,8 +120,6 @@ char		*re_process(char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 int			error(t_stack *stack_a);
-void		choose_algo(t_flags *flags, t_stack *stack_a,
-				t_stack *stack_b, t_count *count);
 
 int			*print_stack(t_stack *stack);
 int			*print_ranks(t_stack *stack);

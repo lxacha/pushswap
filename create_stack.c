@@ -6,29 +6,11 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:37:59 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 18:48:45 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:42:51 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	free_all(t_stack *stack)
-{
-	t_node	*node;
-
-	if (stack->head != NULL)
-	{
-		node = stack->head;
-		while (node)
-		{
-			stack->head = node->next;
-			free (node);
-			node = stack->head;
-		}
-		stack->tail = NULL;
-		stack->size = 0;
-	}
-}
 
 t_node	*new_node(int nb, t_stack *stack)
 {
@@ -47,20 +29,20 @@ t_node	*new_node(int nb, t_stack *stack)
 	return (new);
 }
 
-// A SUPPRIMER ?
-int	is_duplicate(t_stack *stack, t_node *new)
+void	free_all(t_stack *stack)
 {
 	t_node	*node;
 
-	node = stack->head;
-	while (node)
+	if (stack->head != NULL)
 	{
-		if (new->value == node->value)
+		node = stack->head;
+		while (node)
 		{
-			free_all(stack);
-			return (1);
+			stack->head = node->next;
+			free (node);
+			node = stack->head;
 		}
-		node = node->next;
+		stack->tail = NULL;
+		stack->size = 0;
 	}
-	return (0);
 }

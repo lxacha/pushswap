@@ -6,33 +6,11 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:05:03 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/05 19:09:03 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:45:12 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-//void	three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count)
-//{
-//	{
-//		if (!(stack_b->head->value > stack_b->head->next->value
-//				&& stack_b->head->next->value > stack_b->tail->value))
-//		{
-//			if (stack_b->head->next->value > stack_b->head->value
-//				&& stack_b->head->value > stack_b->tail->value)
-//				sb(stack_b, count);
-//			else if (stack_b->head->next->value > stack_b->head->value)
-//				rb(stack_b, count);
-//			else
-//				rrb(stack_b, count);
-//			if (stack_b->head->next->value > stack_b->head->value)
-//				sb(stack_b, count);
-//		}
-//		pa(stack_b, stack_a, count);
-//		pa(stack_b, stack_a, count);
-//		pa(stack_b, stack_a, count);
-//	}
-//}
 
 void	three_nb_a(t_stack *stack, t_count *count)
 {

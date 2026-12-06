@@ -6,39 +6,26 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 01:16:19 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/06 01:35:22 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	print_bench(t_flags *flags, t_count *count, double disorder)
+static void	choose_algo(t_flags *flags, t_stack *stack_a,
+		t_stack *stack_b, t_count *count)
 {
-	calcul_total_ops(count);
-	printf("[bench] disorder: %.2f%%\n[bench] strategy: ", disorder * 100);
 	if (flags->algo == ALGO_SIMPLE)
-		printf("Simple / O(n²)\n");
+		simple_algo(stack_a, stack_b, count);
 	else if (flags->algo == ALGO_MEDIUM)
-		printf("Medium / O(n√n)\n");
-	else if (flags->algo == ALGO_COMPLEX)
-		printf("Complex / O(n log n)\n");
+		medium_algo(stack_a, stack_b, count);
+	//else if (flags->algo == ALGO_COMPLEX)
+	//	complex_algo(stack_a, stack_b, count);
 	else
-	{
-		if (disorder < 0.2)
-			printf("Adaptive / O(n²)\n");
-		else if (disorder >= 0.2 && disorder < 0.5)
-			printf("Adaptive / O(n√n)\n");
-		else
-			printf("Adaptive / O(n log n)\n");
-	}
-	printf("[bench] total_ops: %d\n[bench] sa: %d sb: %d ss: %d pa: %d pb: ",
-		count->total, count->sa, count->sb, count->ss, count->pa);
-	printf("%d\n[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
-		count->pb, count->ra, count->rb, count->rr, count->rra, count->rrb,
-		count->rrr);
+		adaptive_algo(stack_a, stack_b, count);
 }
 
-int	base_algo(char **argv, int skip_args, t_flags *flags)
+static int	base_algo(char **argv, int skip_args, t_flags *flags)
 {
 	t_stack	stack_a;
 	t_stack	stack_b;
