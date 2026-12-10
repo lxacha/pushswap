@@ -6,11 +6,28 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:19:43 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/10 12:06:12 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:06:28 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	get_median(t_stack *stack)
+{
+	int	ind;
+	t_node *node;
+
+	node = stack->head;
+	ind = 0;
+	while (node)
+	{
+		if (node->position > (stack->size /2))
+			node->above_median = TRUE;
+		else 
+			node->above_median = FALSE;
+		node = node->next;
+	}	
+}
 
 void	get_positions(t_stack *stack)
 {
@@ -23,29 +40,14 @@ void	get_positions(t_stack *stack)
 	{
 		tmp->position = index;
 		index++;
+		tmp->cheapest = FALSE;
 		tmp = tmp->next;
 	}
-}
-
-int	get_median(t_stack *stack)
-{
-	int	ind;
-	t_node *node;
-
-	ind = 0;
-	while (node)
-	{
-		if (node->position > (stack->size /2))
-			node->above_median = TRUE;
-		else 
-			node->above_median = FALSE
-		node = node->next;
-	}	
+	get_median(stack);
 }
 
 void	get_prices(t_stack *stack_b, t_stack *stack_a)
 {
-	int	median;
 	t_node	*b;
 
 	b = stack_b->head;	
@@ -100,7 +102,7 @@ void	get_cheapest(t_stack *stack_b)
 	t_node	*best_match_node;
 
 	best_match_value = LONG_MAX;
-
+	b = stack_b->head;
 	while (b)
 	{
 		if (b->price < best_match_value)

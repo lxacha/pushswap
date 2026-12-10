@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/10 12:13:18 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:50:49 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,8 @@ void	get_median(t_stack *stack);
 void	get_prices(t_stack *stack_b, t_stack *stack_a);
 void	get_cheapest(t_stack *stack_b);
 
+t_node	*return_cheapest(t_stack *stack_b);
+void	move_nodes(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 // int	*linked_to_list(t_list **a, int nb_args);
 // t_list	*from_args_to_list(char **argv);
