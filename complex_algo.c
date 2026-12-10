@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/10 09:21:23 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/10 09:23:54 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	tiny_sort(t_stack *stack, t_count *count)
 	{
 		ra(stack, 1, count);
 	}
-	else if (stack->head->next > stack->head->next->next->value)
+	else if (stack->head->next == get_)
 	{
 		rra();
 	}
