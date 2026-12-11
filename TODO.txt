@@ -9,10 +9,17 @@ _______________________________________________________________________
 
 TODO :
 
-- Message d'erreur doit toujours être "Error" & sortir sur fd 2
+- Checker :
+	- faire header
+	- fct checker prend stack_a et stack_b comme args
+		=> return null if no arg
+	- malloc **tab to count_total
+	- read ops 1 by 1 (until \n)
+		=> check each ops, malloc a 3 & check nb ops = count_total
+	- execute each ops
+	- verify stack_a sorted & stack_b empty
 
 ________________________________________________________________________
 
-- compiler makefile + ft_printf
 
 - supprimer useless functions

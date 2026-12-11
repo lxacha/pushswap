@@ -3,3 +3,5 @@
 args.txt
 a.out
 *.gch
+*.o
+*.a
