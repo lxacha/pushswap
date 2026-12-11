@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/06 23:24:58 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:10:58 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -215,7 +215,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		free(save_saved);
 	}
 	get_rank(stack);
-	return (0);
+	return (FALSE);
 }
 
 double	calculate_disorder(t_stack *stack_a)
