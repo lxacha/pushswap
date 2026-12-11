@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/11 09:33:10 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:41:11 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,15 +45,15 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	{
 		pb(stack_a, stack_b, count);
 	}
-	printf("\nbefore tiny sort :\n");
-	tmp_print(stack_a);
-	tmp_print(stack_b);
+	//printf("\nbefore tiny sort :\n");
+	//tmp_print(stack_a);
+	//tmp_print(stack_b);
 
 	tiny_sort(stack_a, count);
 
-	printf("\nafter tiny sort\n");
-	tmp_print(stack_a);
-	tmp_print(stack_b);
+	//printf("\nafter tiny sort\n");
+	//tmp_print(stack_a);
+	//tmp_print(stack_b);
 
 	int	i = 0 ;
 	while (stack_b->head)
@@ -61,15 +61,33 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		init_target_position_median_price(stack_a, stack_b);
 		move_nodes(stack_a, stack_b, count);
 
-		printf("\niteration number: %d :\n", i);
-		tmp_print(stack_a);
-		tmp_print(stack_b);
+		//printf("\niteration number: %d :\n", i);
+		//tmp_print(stack_a);
+		//tmp_print(stack_b);
 		i++;
 	}	
-	
+	get_positions(stack_a);	
+	while (stack_a->head->rank != 1)
+	{
+		if (get_min(stack_a)->above_median == TRUE)
+			rra(stack_a, 1, count);
+		else if (get_min(stack_a)->above_median == FALSE)
+			ra(stack_a, 1, count);	
+	}
 }
 
 void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	sort(stack_a, stack_b, count);
+	//sort(stack_a, stack_b, count);
+	pb(stack_a, stack_b, count);
+	pb(stack_a, stack_b, count);
+	sa(stack_a, 1, count);
+	rra(stack_a, 1, count);
+	printf("\n%d !!!!", stack_a->head->value);
+/*	pa(stack_b, stack_a, count);
+	ra(stack_a, 1, count);
+	pa(stack_b, stack_a, count);
+	ra(stack_a, 1, count);
+	ra(stack_a, 1, count);
+*/
 }
