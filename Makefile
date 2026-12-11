@@ -6,7 +6,7 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/06 23:08:58 by timbert          ###   ########.fr        #
+#    Updated: 2026/12/11 15:20:32 by timbert          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,10 @@ SOURCES = algo_adaptive.c\
 		  utils_nodes.c\
 		  utils_ops.c\
 		  utils_parse_disorder.c\
-		  utils_stack.c
+		  utils_stack.c\
+		  complex_algo_move_utils.c\
+		  complex_algo_move.c\
+		  complex_algo_utils.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

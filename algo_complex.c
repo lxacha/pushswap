@@ -6,80 +6,70 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/07 00:31:13 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:22:08 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-//int	*print_stack(t_stack *stack)
-//{
-//	int	*list;
-//	t_node	*save_head;
-//	t_stack *stack_dup;
-//	int	index;
+void	tiny_sort(t_stack *stack, t_count *count)
+{
+	if (stack->head->value == get_max(stack)->value)
+	{
+		ra(stack, 1, count);
+	}
+	else if (stack->head->next->value == get_max(stack)->value)
+	{
+		rra(stack, 1, count);
+	}
+	if (stack->head->value > stack->head->next->value)
+		sa(stack, 1, count);
+}
+/*
+void	set_price_node(t_node *a, t_node *b)
+{
+}
+*/
+void	init_target_position_median_price(t_stack *stack_a, t_stack *stack_b)
+{
+	set_target_nodes(stack_a, stack_b);
+	get_positions(stack_a);
+	get_positions(stack_b);
+	get_prices(stack_b , stack_a);
+	get_cheapest(stack_b);
+}
 
-//	stack_dup = stack;
-//	save_head = stack->head;
-//	index = 0;
-//	list = malloc(10 * sizeof(int));
-//	while (stack_dup->head)
-//	{
-//		list[index] = stack_dup->head->value;
-//		stack_dup->head = stack_dup->head->next;
-//		index++;
-//	}
-//	stack->head = save_head;
-//	return (list);
-//}
+void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
+{
+	while(stack_a->size > 3)
+	{
+		pb(stack_a, stack_b, count);
+	}
+	ft_dprintf(1, "\nbefore tiny sort :\n");
+	tmp_print(stack_a);
+	tmp_print(stack_b);
 
-//int	*print_ranks(t_stack *stack)
-//{
-//	int	*list;
-//	int	index;
-//	t_node *save_head;
-//	t_stack *stack_dup;
+	tiny_sort(stack_a, count);
 
-//	stack_dup = stack;
-//	save_head = stack->head;
-//	index = 0;
-//	list = malloc(10 * sizeof(int));
-//	while (stack_dup->head)
-//	{
-//		list[index] = stack_dup->head->rank;
-//		stack_dup->head = stack_dup->head->next;
-//		index++;
-//	}
-//	stack->head = save_head;
-//	return (list);
-//}
+	ft_dprintf(1, "\nafter tiny sort\n");
+	tmp_print(stack_a);
+	tmp_print(stack_b);
 
-//void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
-//{
-//	int	*list;
-//	int	*list_ranks;
-//	t_node	*tmp_max;
-//	int	ind_min;
+	int	i = 0 ;
+	while (stack_b->head)
+	{
+		init_target_position_median_price(stack_a, stack_b);
+		move_nodes(stack_a, stack_b, count);
 
-//	ind_min = 1;
-//	list = print_stack(stack_a);
-//	list_ranks = print_ranks(stack_a);
-//	tmp_max = get_max(stack_a);
-//	while (tmp_max)
-//	{		
-//		while(stack_a->head->rank != ind_min)
-//		{
-//			ra(stack_a, 1, count);	
-//		}
-//		pb(stack_a, stack_b, count);
-//		//get_rank(stack_a);
-//		list = print_stack(stack_a);
-//		list_ranks = print_ranks(stack_a);
-//		ind_min++;
-//		tmp_max = get_max(stack_a);
-//	}
-//	tmp_max = get_max(stack_b);
-//	//while (tmp)
-//	//stack_b = stack_a;
-//	//printf("%d est le rank de %d\n", a->rank, a->value);
-//}
+		ft_dprintf(1, "\niteration number: %d :\n", i);
+		tmp_print(stack_a);
+		tmp_print(stack_b);
+		i++;
+	}	
+	
+}
+
+void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
+{
+	sort(stack_a, stack_b, count);
+}

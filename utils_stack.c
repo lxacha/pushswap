@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_stack_infos.c                                  :+:      :+:    :+:   */
+/*   utils_stack.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:39:07 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/02 18:52:35 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:18:15 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,29 +100,3 @@ int	is_bottom(t_node *node, t_stack *stack)
 		return (1);
 	return (0);
 }
-
-// int	is_bottom_range(t_stack *stack, int min, int max)
-// {
-// 	t_node	*tmp;
-// 	int		i;
-// 	int		j;
-
-// 	i = 0;
-// 	j = 1;
-// 	tmp = stack->head;
-// 	while (tmp != NULL && !(tmp->rank >= min && tmp->rank <= max))
-// 	{
-// 		tmp = tmp->next;
-// 		i++;
-// 	}
-// 	tmp = stack->tail;
-// 	while (tmp != NULL && !(tmp->rank >= min && tmp->rank <= max))
-// 	{
-// 		tmp = tmp->prev;
-// 		j++;
-// 	}
-// 	if (j < i)
-// 		return (1);
-// 	else
-// 		return (0);
-// }

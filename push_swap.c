@@ -6,11 +6,23 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/07 00:31:03 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:27:47 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	tmp_print(t_stack *stack)
+{
+	ft_dprintf(1, "\n");
+	t_node *tmp;
+	tmp = stack->head;
+	while (tmp)
+	{
+		ft_dprintf(1, "%d\n",tmp->value);
+		tmp = tmp->next;
+	}
+}
 
 static void	choose_algo(t_flags *flags, t_stack *stack_a,
 		t_stack *stack_b, t_count *count)
@@ -19,8 +31,8 @@ static void	choose_algo(t_flags *flags, t_stack *stack_a,
 		simple_algo(stack_a, stack_b, count);
 	else if (flags->algo == ALGO_MEDIUM)
 		medium_algo(stack_a, stack_b, count);
-	//else if (flags->algo == ALGO_COMPLEX)
-	//	complex_algo(stack_a, stack_b, count);
+	else if (flags->algo == ALGO_COMPLEX)
+		complex_algo(stack_a, stack_b, count);
 	else
 		adaptive_algo(stack_a, stack_b, count);
 }

@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/11 15:08:23 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:17:36 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,14 @@
 # include <stddef.h>
 # include <stdlib.h>
 # include <limits.h>
+
+typedef enum e_algo
+{
+	ALGO_SIMPLE = 1,
+	ALGO_MEDIUM = 2,
+	ALGO_COMPLEX = 3,
+	ALGO_ADAPTIVE = 4
+}	t_algo;
 
 typedef struct s_node
 {
@@ -97,12 +105,8 @@ int			get_position(t_node *node, t_stack *stack);
 void		get_rank(t_stack *stack);
 t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
-int		get_len_stack(t_stack *stack);
-// get_len_stack a supprimer :stack_a->size ou stack_b->size,
 int			is_bottom(t_node *min, t_stack *stack);
-// int		is_bottom_range(t_stack *stack, int min, int max);
 void		three_nb_a(t_stack *stack, t_count *count);
-//void		three_nb_b(t_stack *stack_b, t_stack *stack_a, t_count *count);
 int			is_unsorted(t_stack *stack);
 void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
