@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/09 20:42:52 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/11 09:38:14 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,12 @@
 void	tmp_print(t_stack *stack)
 {
 	printf("\n");
-	while (stack->head)
+	t_node *tmp;
+	tmp = stack->head;
+	while (tmp)
 	{
-		printf("%d\n",stack->head->value);
-		stack->head = stack->head->next;
+		printf("%d\n",tmp->value);
+		tmp = tmp->next;
 	}
 }
 

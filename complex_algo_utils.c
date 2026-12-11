@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:19:43 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/10 15:22:07 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:20:56 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	get_positions(t_stack *stack)
 	{
 		tmp->position = index;
 		index++;
-		tmp->cheapest = FALSE;
+		//tmp->cheapest = FALSE;
 		tmp = tmp->next;
 	}
 	get_median(stack);
@@ -78,6 +78,8 @@ void	set_target_nodes(t_stack *stack_a, t_stack *stack_b)
 	best_match = LONG_MAX;
 	while (b)
 	{
+		best_match = LONG_MAX;
+		current_a = stack_a->head;
 		while (current_a)
 		{
 			if (current_a->value > b->value && current_a->value < best_match)

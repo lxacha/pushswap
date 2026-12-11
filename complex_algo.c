@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/10 14:55:19 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/11 09:33:10 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,26 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	{
 		pb(stack_a, stack_b, count);
 	}
+	printf("\nbefore tiny sort :\n");
+	tmp_print(stack_a);
+	tmp_print(stack_b);
+
 	tiny_sort(stack_a, count);
+
+	printf("\nafter tiny sort\n");
+	tmp_print(stack_a);
+	tmp_print(stack_b);
+
+	int	i = 0 ;
 	while (stack_b->head)
 	{
 		init_target_position_median_price(stack_a, stack_b);
 		move_nodes(stack_a, stack_b, count);
+
+		printf("\niteration number: %d :\n", i);
+		tmp_print(stack_a);
+		tmp_print(stack_b);
+		i++;
 	}	
 	
 }
