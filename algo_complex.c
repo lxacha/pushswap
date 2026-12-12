@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/12 16:19:14 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/12 17:55:21 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,9 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 
 void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	sort(stack_a, stack_b, count);
+	//sort(stack_a, stack_b, count);
+	pb(stack_a, stack_b, count);
+	pb(stack_a, stack_b, count);
+	sa(stack_a, 1, count);
+	rra(stack_a, 1, count);
 }
