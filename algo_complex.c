@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/11 15:22:08 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/12 15:24:40 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,15 +45,15 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 	{
 		pb(stack_a, stack_b, count);
 	}
-	ft_dprintf(1, "\nbefore tiny sort :\n");
-	tmp_print(stack_a);
-	tmp_print(stack_b);
+	//ft_dprintf(1, "\nbefore tiny sort :\n");
+	//tmp_print(stack_a);
+	//tmp_print(stack_b);
 
 	tiny_sort(stack_a, count);
 
-	ft_dprintf(1, "\nafter tiny sort\n");
-	tmp_print(stack_a);
-	tmp_print(stack_b);
+	//ft_dprintf(1, "\nafter tiny sort\n");
+	//tmp_print(stack_a);
+	//tmp_print(stack_b);
 
 	int	i = 0 ;
 	while (stack_b->head)
@@ -61,9 +61,9 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		init_target_position_median_price(stack_a, stack_b);
 		move_nodes(stack_a, stack_b, count);
 
-		ft_dprintf(1, "\niteration number: %d :\n", i);
-		tmp_print(stack_a);
-		tmp_print(stack_b);
+		//ft_dprintf(1, "\niteration number: %d :\n", i);
+		//tmp_print(stack_a);
+		//tmp_print(stack_b);
 		i++;
 	}	
 	

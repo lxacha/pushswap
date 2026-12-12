@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:12:05 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/11 15:22:21 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/12 15:21:01 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,6 @@ void	move_nodes(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		rotate_all(stack_a, stack_b, cheapest, count);
 	finish_rotation(stack_a, cheapest->target, 'a',count);
 	finish_rotation(stack_b, cheapest, 'b',count);
-	ft_dprintf(1, "\n\n !!! moved node from a : %d on top of b : %d !!! \n\n", stack_b->head->value ,stack_a->head->value);
+	//ft_dprintf(1, "\n\n !!! moved node from a : %d on top of b : %d !!! \n\n", stack_b->head->value ,stack_a->head->value);
 	pa(stack_b, stack_a, count);
 }
