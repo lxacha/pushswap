@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/12 15:24:40 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:19:14 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,15 @@ void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		//tmp_print(stack_a);
 		//tmp_print(stack_b);
 		i++;
-	}	
+	}
+	get_positions(stack_a);
+	while (stack_a->head->rank != 1)
+	{
+		if (get_min(stack_a)->above_median == TRUE)
+			rra(stack_a, 1, count);
+		else if (get_min(stack_a)->above_median == FALSE)
+			ra(stack_a, 1, count);
+	}
 	
 }
 
