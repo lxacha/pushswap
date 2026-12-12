@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:19:43 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/11 10:20:56 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:54:21 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,9 @@
 
 void	get_median(t_stack *stack)
 {
-	int	ind;
 	t_node *node;
 
 	node = stack->head;
-	ind = 0;
 	while (node)
 	{
 		if (node->position > (stack->size /2))
