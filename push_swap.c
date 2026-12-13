@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 13:42:05 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:29:41 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,9 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 		// 	tmp_b = tmp_b->next;
 		// }
 	// Fin du test /!\ A SUPPRIMER
-//	tmp_print(&stack_a);
-//	ft_dprintf(1,"\n");
-//	tmp_print(&stack_b);
+	//tmp_print(&stack_a);
+	//ft_dprintf(1,"\n");
+	//tmp_print(&stack_b);
 	free_all_nodes(&stack_a);
 	return (1);
 }

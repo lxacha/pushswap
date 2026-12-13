@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:19:43 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/12 14:54:21 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:26:19 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	get_positions(t_stack *stack)
 	{
 		tmp->position = index;
 		index++;
-		//tmp->cheapest = FALSE;
+		tmp->cheapest = FALSE;
 		tmp = tmp->next;
 	}
 	get_median(stack);
