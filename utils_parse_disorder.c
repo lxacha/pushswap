@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/13 13:29:02 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:42:10 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -233,7 +233,8 @@ double	calculate_disorder(t_stack *stack_a)
         mistakes = 0;
         total_pairs = 0;
 	stack_a_node = stack_a->head;
-
+	if (!stack_a_node->next)
+		return (0);
         while(stack_a_node)
         {
                 stack_a_node_bis = stack_a_node->next;
