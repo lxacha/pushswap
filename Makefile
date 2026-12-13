@@ -6,14 +6,14 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/12 17:52:12 by leolefeb         ###   ########.fr        #
+#    Updated: 2026/12/13 13:39:39 by leolefeb         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME    = push_swap
 
 CC      = cc
-CFLAGS  = -g -Wall -Werror -Wextra
+CFLAGS  =-Wall -Werror -Wextra
 
 FT_DPRINTF_DIR = ft_dprintf
 FT_DPRINTF	   = $(FT_DPRINTF_DIR)/libftdprintf.a

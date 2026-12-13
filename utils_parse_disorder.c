@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/13 11:20:49 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:29:02 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ int	skip_shit(char *argv)
 			return (TRUE);
 
 	}
-	return (2);
+	return (TRUE);
 }
 // parsing related skips initial bullshit and if not valid argument
 
@@ -194,7 +194,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		saved = re_process(argv[index]);
 		save_saved = saved;
 		
-		while (skip_shit(saved) != 2 && ft_strlen(saved) != 0 && skip_shit(saved) != TRUE)
+		while (ft_strlen(saved) != 0 && skip_shit(saved) != TRUE)
 		{
 			if (skip_shit(saved) == TRUE)
 			{
@@ -207,9 +207,14 @@ int	from_args_to_list(char **argv, t_stack *stack)
 				return (TRUE) ;
 			}
 			push_back(new_node(ft_atoi(saved), stack), stack);
+			//free(save_saved);
+			//save_saved = saved;
+			//saved = re_process(saved);
+			saved = re_process(saved);
 			free(save_saved);
 			save_saved = saved;
-			saved = re_process(saved);
+			if(saved[0] == '\0')
+				break ;
 		}
 		index++;
 		free(save_saved);
