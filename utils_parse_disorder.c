@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/13 09:23:57 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:20:49 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ int	skip_shit(char *argv)
 	{
 		if (argv[index] >= '0' && argv[index] <= '9')
 			return (FALSE);
-		if (argv[index] == '+' || argv[index] == '-' || argv[index] == ' ' || (argv[index] >= 9 && argv[index] <= 13))
+		if (argv[index] == '+' || argv[index] == '-' || argv[index] == ' ' || (argv[index] >= 9 && argv[index] <= 13 ))
 		{
 			index++;	
 			continue ;
@@ -194,7 +194,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		saved = re_process(argv[index]);
 		save_saved = saved;
 		
-		while (skip_shit(saved) != 2 && ft_strlen(saved) != 0)
+		while (skip_shit(saved) != 2 && ft_strlen(saved) != 0 && skip_shit(saved) != TRUE)
 		{
 			if (skip_shit(saved) == TRUE)
 			{
