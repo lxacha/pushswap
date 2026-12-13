@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:19:43 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/13 14:26:19 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:29:05 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ void	get_prices(t_stack *stack_b, t_stack *stack_a)
 	{
 		if (b->above_median == TRUE)
 			b->price = stack_b->size - b->position;
+		else 
+			b->price = b->position;
 		if (b->target->above_median == TRUE)
 			b->price += (stack_a->size - b->target->position);
 		else

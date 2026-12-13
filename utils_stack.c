@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:39:07 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/11 15:18:15 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/13 15:43:44 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 int	get_len_stack(t_stack *stack)
 {
-	int	i;
-	i = 0;
-	t_node	*tmp;
+	int		i;	
+	t_node		*tmp;
 
+	i = 0;
 	tmp = stack->head;
 	while (tmp)
 	{
