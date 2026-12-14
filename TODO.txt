@@ -13,7 +13,6 @@ TODO :
 	- faire header
 	- fct checker prend stack_a et stack_b comme args
 		=> return null if no arg
-	- malloc **tab to count_total
 	- read ops 1 by 1 (until \n)
 		=> check each ops, malloc a 3 & check nb ops = count_total
 	- execute each ops
