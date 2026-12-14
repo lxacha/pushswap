@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 15:54:38 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:39:28 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,6 +140,10 @@ void		move_nodes(t_stack *stack_a, t_stack *stack_b, t_count *count);
 char		*temporary_print(t_stack *stack);
 void		tmp_print(t_stack *stack);
 
+void		radix(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit);
+void		take_back_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count);
+int		max_bits(t_stack *stack_a);
 // int	*linked_to_list(t_list **a, int nb_args);
 // t_list	*from_args_to_list(char **argv);
 // void	append_to_node(t_list **cursor, int value);

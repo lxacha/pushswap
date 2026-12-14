@@ -6,14 +6,14 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/13 15:35:48 by leolefeb         ###   ########.fr        #
+#    Updated: 2026/12/14 15:46:02 by leolefeb         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME    = push_swap
 
 CC      = cc
-CFLAGS  = -Wall -Werror -Wextra
+CFLAGS  = -g -Wall -Werror -Wextra
 
 FT_DPRINTF_DIR = ft_dprintf
 FT_DPRINTF	   = $(FT_DPRINTF_DIR)/libftdprintf.a
@@ -36,7 +36,8 @@ SOURCES = algo_adaptive.c\
 		  utils_stack.c\
 		  complex_algo_move_utils.c\
 		  complex_algo_move.c\
-		  complex_algo_utils.c
+		  complex_algo_utils.c\
+		  radix.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

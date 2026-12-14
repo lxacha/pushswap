@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 15:56:19 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:06:09 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	tmp_print(t_stack *stack)
 	tmp = stack->head;
 	while (tmp)
 	{
-		ft_dprintf(1, "%d\n", tmp->value);
+		ft_dprintf(1, "%d rank = %d \n", tmp->value, tmp->rank);
 		tmp = tmp->next;
 	}
 }
@@ -74,9 +74,9 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 		// 	tmp_b = tmp_b->next;
 		// }
 	// Fin du test /!\ A SUPPRIMER
-	//tmp_print(&stack_a);
-	//ft_dprintf(1,"\n");
-	//tmp_print(&stack_b);
+//	tmp_print(&stack_a);
+//	ft_dprintf(1,"stack b \n");
+//	tmp_print(&stack_b);
 	free_all_nodes(&stack_a);
 	return (1);
 }

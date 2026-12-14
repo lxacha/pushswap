@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/13 12:08:32 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/14 15:07:04 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,42 +39,50 @@ void	init_target_position_median_price(t_stack *stack_a, t_stack *stack_b)
 	get_cheapest(stack_b);
 }
 
+//void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
+//{
+//	radix(t_stack *stack_a, t_stack *stack_b, t_count *count);	
+//
+//
+//	while(stack_a->size > 3)
+//	{
+//		pb(stack_a, stack_b, count);
+//	}
+//	//ft_dprintf(1, "\nbefore tiny sort :\n");
+//	//tmp_print(stack_a);
+//	//tmp_print(stack_b);
+//
+//	tiny_sort(stack_a, count);
+//
+//	//ft_dprintf(1, "\nafter tiny sort\n");
+//	//tmp_print(stack_a);
+//	//tmp_print(stack_b);
+//
+//	int	i = 0 ;
+//	while (stack_b->head)
+//	{
+//		init_target_position_median_price(stack_a, stack_b);
+//		move_nodes(stack_a, stack_b, count);
+//
+//		//ft_dprintf(1, "\niteration number: %d :\n", i);
+//		//tmp_print(stack_a);
+//		//tmp_print(stack_b);
+//		i++;
+//	}
+//	get_positions(stack_a);
+//	while (stack_a->head->rank != 1)
+//	{
+//		if (get_min(stack_a)->above_median == TRUE)
+//			rra(stack_a, 1, count);
+//		else if (get_min(stack_a)->above_median == FALSE)
+//			ra(stack_a, 1, count);
+//	}
+//	
+//}
+
 void	sort(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
-	while(stack_a->size > 3)
-	{
-		pb(stack_a, stack_b, count);
-	}
-	//ft_dprintf(1, "\nbefore tiny sort :\n");
-	//tmp_print(stack_a);
-	//tmp_print(stack_b);
-
-	tiny_sort(stack_a, count);
-
-	//ft_dprintf(1, "\nafter tiny sort\n");
-	//tmp_print(stack_a);
-	//tmp_print(stack_b);
-
-	int	i = 0 ;
-	while (stack_b->head)
-	{
-		init_target_position_median_price(stack_a, stack_b);
-		move_nodes(stack_a, stack_b, count);
-
-		//ft_dprintf(1, "\niteration number: %d :\n", i);
-		//tmp_print(stack_a);
-		//tmp_print(stack_b);
-		i++;
-	}
-	get_positions(stack_a);
-	while (stack_a->head->rank != 1)
-	{
-		if (get_min(stack_a)->above_median == TRUE)
-			rra(stack_a, 1, count);
-		else if (get_min(stack_a)->above_median == FALSE)
-			ra(stack_a, 1, count);
-	}
-	
+	radix(stack_a, stack_b, count);	
 }
 
 void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
