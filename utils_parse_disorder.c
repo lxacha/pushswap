@@ -6,16 +6,17 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/11 15:10:58 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:07:52 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	error(t_stack *stack_a)
+int	error(t_stack *stack_a, t_stack *stack_b)
 {
 	ft_dprintf(2, "Error\n");
 	free_all_nodes(stack_a);
+	free_all_nodes(stack_b);
 	return (0);
 }
 

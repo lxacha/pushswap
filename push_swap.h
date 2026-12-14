@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 17:11:27 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:58:52 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,7 @@ void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 int			parse_flags(char **argv, t_flags *flags);
 void		print_bench(t_flags *flags, t_count *count, double disorder);
+int			ft_strcmp(char *s1, char *s2);
 
 long long	ft_atoi(const char *nptr);
 int			how_many_args(char **argv);
@@ -124,7 +125,7 @@ int			atoi_stop(const char *a);
 char		*re_process(char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
-int			error(t_stack *stack_a);
+int			error(t_stack *stack_a, t_stack *stack_b);
 
 int	*print_stack(t_stack *stack);
 int	*print_ranks(t_stack *stack);

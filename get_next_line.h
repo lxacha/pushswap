@@ -1,18 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check.c                                            :+:      :+:    :+:   */
+/*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 17:16:08 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 17:18:53 by timbert          ###   ########.fr       */
+/*   Created: 2026/11/19 01:37:42 by timbert           #+#    #+#             */
+/*   Updated: 2026/12/14 15:44:24 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-void main(t_stack stack_a, t_stack stack_b, t_count count)
-{
-	
-}
+# include <stddef.h>
+# include <stdlib.h>
+# include <stdint.h>
+# include <unistd.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 5
+# endif
+
+char	*str_cut(char *str, int n);
+char	*ft_strjoin(char *s1, char *s2);
+char	*get_next_line(int fd);
+
+#endif

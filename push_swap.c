@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 17:11:39 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 17:12:31 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 	stack_b = (t_stack){NULL, NULL, 0};
 	count = (t_count){1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 	if (from_args_to_list(argv + skip_args, &stack_a) == TRUE)
-		return (error(&stack_a));
+		return (error(&stack_a, &stack_b));
 	if (is_there_duplicates(&stack_a) == TRUE)
-		return (error(&stack_a));
+		return (error(&stack_a, &stack_b));
 	disorder = calculate_disorder(&stack_a);
 	choose_algo(flags, &stack_a, &stack_b, &count);
 	if (flags->bench == 1)

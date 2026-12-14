@@ -6,25 +6,11 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:11:32 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 16:11:48 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 16:45:40 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	ft_strcmp(char *s1, char *s2)
-{
-	int	i;
-
-	i = 0;
-	while (s1[i] || s2[i])
-	{
-		if (s1[i] != s2[i])
-			return (1);
-		i++;
-	}
-	return (0);
-}
 
 static int	read_flag(char *arg, t_flags *flags)
 {
