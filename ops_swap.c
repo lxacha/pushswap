@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:40:10 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 17:15:31 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 23:46:55 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,10 @@ void	sa(t_stack *stack_a, int i, t_count *count)
 	stack_a->head = node->next;
 	node->prev = stack_a->head;
 	node->next = stack_a->head->next;
+	if (node->next)
+		node->next->prev = node;
+	else
+		stack_a->tail = node;
 	stack_a->head->next = node;
 	stack_a->head->prev = NULL;
 	if (i > 0 && count->print == 1)
@@ -41,6 +45,10 @@ void	sb(t_stack *stack_b, int i, t_count *count)
 	stack_b->head = node->next;
 	node->prev = stack_b->head;
 	node->next = stack_b->head->next;
+	if (node->next)
+		node->next->prev = node;
+	else
+		stack_b->tail = node;
 	stack_b->head->next = node;
 	stack_b->head->prev = NULL;
 	if (i > 0 && count->print == 1)

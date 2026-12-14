@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 17:15:58 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/07 00:29:45 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 23:28:45 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	ft_dprintf(int fd, const char *str, ...)
 			i++;
 		}
 		else
-			count += write (2, &str[i], 1);
+			count += write (fd, &str[i], 1);
 		i++;
 	}
 	va_end(args);

@@ -6,13 +6,14 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/14 15:58:52 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 23:58:33 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+//Remplacer par bool ?
 # ifndef TRUE
 #  define TRUE 1
 # endif
@@ -37,12 +38,12 @@ typedef enum e_algo
 
 typedef struct s_node
 {
-	int			value;
-	int			rank;
-	int			position;
-	int			price;	
-	int			above_median;
-	int			cheapest;
+	int				value;
+	int				rank;
+	int				position;
+	int				price;
+	int				above_median;
+	int				cheapest;
 	struct s_node	*prev;
 	struct s_node	*next;
 	struct s_node	*target;
@@ -127,22 +128,21 @@ int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 int			error(t_stack *stack_a, t_stack *stack_b);
 
-int	*print_stack(t_stack *stack);
-int	*print_ranks(t_stack *stack);
+int			*print_stack(t_stack *stack);
+int			*print_ranks(t_stack *stack);
 
-
-void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 double		calculate_disorder(t_stack *stack_a);
-void	set_target_nodes(t_stack *stack_a, t_stack *stack_b);
-void	get_positions(t_stack *stack);
-void	get_median(t_stack *stack);
-void	get_prices(t_stack *stack_b, t_stack *stack_a);
-void	get_cheapest(t_stack *stack_b);
+void		set_target_nodes(t_stack *stack_a, t_stack *stack_b);
+void		get_positions(t_stack *stack);
+void		get_median(t_stack *stack);
+void		get_prices(t_stack *stack_b, t_stack *stack_a);
+void		get_cheapest(t_stack *stack_b);
 
-t_node	*return_cheapest(t_stack *stack_b);
-void	move_nodes(t_stack *stack_a, t_stack *stack_b, t_count *count);
-char	*temporary_print(t_stack *stack);
-void	tmp_print(t_stack *stack);
+t_node		*return_cheapest(t_stack *stack_b);
+void		move_nodes(t_stack *stack_a, t_stack *stack_b, t_count *count);
+char		*temporary_print(t_stack *stack);
+void		tmp_print(t_stack *stack);
 
 // int	*linked_to_list(t_list **a, int nb_args);
 // t_list	*from_args_to_list(char **argv);

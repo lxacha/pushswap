@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/14 15:07:52 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 23:41:59 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -202,7 +202,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 				free(save_saved);
 				return (TRUE) ;
 			}	
-			if (ft_atoi(saved) >= 2147483647 || ft_atoi(saved) <= -2147483648)
+			if (ft_atoi(saved) > 2147483647 || ft_atoi(saved) < -2147483648)
 			{
 				free(save_saved);
 				return (TRUE) ;
@@ -215,7 +215,6 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		index++;
 		free(save_saved);
 	}
-	get_rank(stack);
 	return (FALSE);
 }
 

@@ -6,20 +6,21 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/14 17:12:31 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/14 23:55:39 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	tmp_print(t_stack *stack)
+void	tmp_print(t_stack *stack) // A SUPPPRIMER ?
 {
+	t_node	*tmp;
+
 	ft_dprintf(1, "\n");
-	t_node *tmp;
 	tmp = stack->head;
 	while (tmp)
 	{
-		ft_dprintf(1, "%d\n",tmp->value);
+		ft_dprintf(1, "%d\n", tmp->value);
 		tmp = tmp->next;
 	}
 }
@@ -52,27 +53,10 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 	if (is_there_duplicates(&stack_a) == TRUE)
 		return (error(&stack_a, &stack_b));
 	disorder = calculate_disorder(&stack_a);
+	get_rank(&stack_a);
 	choose_algo(flags, &stack_a, &stack_b, &count);
 	if (flags->bench == 1)
 		print_bench(flags, &count, disorder);
-	// Show Stacks / Tests
-		// t_node *tmp_a = stack_a.head;
-		// t_node *tmp_b = stack_b.head;
-		// ft_dprintf(1, "Stack A :\n");
-		// while (tmp_a)
-		// {
-		// 	ft_dprintf(1, "%d\n", tmp_a->value);
-		// 	tmp_a = tmp_a->next;
-		// }
-		// ft_dprintf(1, "Stack B :\n");
-		// if (!tmp_b)
-		// 	ft_dprintf(1, "Empty\n");
-		// while (tmp_b)
-		// {
-		// 	ft_dprintf(1, "%d\n", tmp_b->value);
-		// 	tmp_b = tmp_b->next;
-		// }
-	// Fin du test /!\ A SUPPRIMER
 	free_all_nodes(&stack_a);
 	return (1);
 }
