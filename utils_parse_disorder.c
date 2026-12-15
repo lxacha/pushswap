@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/13 14:42:10 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:25:06 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static int	is_space(char c)
 	return (0);
 }
 // atoi related skips spaces newline carriage return and so on
-static long long	skip_start(const char *nptr, long *neg)
+static long long	skip_start(const char *nptr, long long *neg)
 {
 	long long		i;
 
@@ -79,8 +79,8 @@ long long	ft_atoi(const char *nptr)
 {
 	int		i;
 	int		y;
-	long	converted;
-	long		neg;
+	long long	converted;
+	long long		neg;
 
 	neg = 1;
 	y = 1;
@@ -115,7 +115,7 @@ int	skip_shit(char *argv)
 			return (TRUE);
 
 	}
-	return (TRUE);
+	return (FALSE);
 }
 // parsing related skips initial bullshit and if not valid argument
 
@@ -139,8 +139,8 @@ int	atoi_stop(const char *a)
 {
 	int		i;
 	int		y;
-	long	converted;
-	long		neg;
+	long long	converted;
+	long long		neg;
 
 	neg = 1;
 	y = 1;
@@ -194,7 +194,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		saved = re_process(argv[index]);
 		save_saved = saved;
 		
-		while (ft_strlen(saved) != 0 && skip_shit(saved) != TRUE)
+		while (ft_strlen(saved) != 0 )
 		{
 			if (skip_shit(saved) == TRUE)
 			{
