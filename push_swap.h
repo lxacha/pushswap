@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 16:18:38 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:33:08 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,8 +112,10 @@ t_node		*get_max(t_stack *stack);
 int			is_bottom(t_node *min, t_stack *stack);
 void		three_nb_sort(t_stack *stack, t_count *count);
 
-void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
+				double disorder);
+void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
+				double disorder);
 void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 

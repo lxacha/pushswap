@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 15:32:32 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:31:52 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,13 @@ void	tmp_print(t_stack *stack) // A SUPPPRIMER ?
 static void	choose_algo(t_flags *flags, t_stack *stack_a,
 		t_stack *stack_b, t_count *count)
 {
+	double	disorder;
+
+	disorder = calculate_disorder(stack_a);
 	if (flags->algo == ALGO_SIMPLE)
-		simple_algo(stack_a, stack_b, count);
+		simple_algo(stack_a, stack_b, count, disorder);
 	else if (flags->algo == ALGO_MEDIUM)
-		medium_algo(stack_a, stack_b, count);
+		medium_algo(stack_a, stack_b, count, disorder);
 	else if (flags->algo == ALGO_COMPLEX)
 		complex_algo(stack_a, stack_b, count);
 	else
