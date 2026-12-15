@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:26:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 16:07:02 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:50:34 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@ void	take_back_zeroes_to_a(t_stack *stack_a,
 {
 	while (stack_b->head)
 	{
-		if (stack_b->head->next)
-			rrb(stack_b, 0, count);
 		pa(stack_b, stack_a, count);
 	}
 }
@@ -33,8 +31,6 @@ void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
 		if (((stack_a->head->rank >> bit) & 1) == 0)
 		{
 			pb(stack_a, stack_b, count);
-			if (stack_b->head->next)
-				rb(stack_b, 1, count);
 		}
 		else
 			ra(stack_a, 1, count);

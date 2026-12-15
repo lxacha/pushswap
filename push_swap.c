@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 15:51:37 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:56:39 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,9 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 	choose_algo(flags, &stack_a, &stack_b, &count);
 	if (flags->bench == 1)
 		print_bench(flags, &count, disorder);
-	tmp_print(&stack_a);
-	ft_dprintf(1, "stack b \n");
-	tmp_print(&stack_b);
+	//tmp_print(&stack_a);
+	//ft_dprintf(1, "stack b \n");
+	//tmp_print(&stack_b);
 	free_all_nodes(&stack_a);
 	return (1);
 }
