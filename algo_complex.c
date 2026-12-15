@@ -5,23 +5,23 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 14:26:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 15:31:09 by timbert          ###   ########.fr       */
+/*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
+/*   Updated: 2026/12/15 20:19:25 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	take_back_zeroes_to_a(t_stack *stack_a, t_stack *stack_b, t_count *count)
+static void	take_back_zeroes_to_a(t_stack *stack_a,
+		t_stack *stack_b, t_count *count)
 {
 	while (stack_b->head)
 	{
-		if (stack_b->head->next)
-			rrb(stack_b, 1, count);
 		pa(stack_b, stack_a, count);
 	}
 }
-void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
+
+static void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
 {
 	int	size;
 
@@ -31,23 +31,21 @@ void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
 		if (((stack_a->head->rank >> bit) & 1) == 0)
 		{
 			pb(stack_a, stack_b, count);
-			if (stack_b->head->next)
-				rb(stack_b, 1, count);
 		}
-		else 
+		else
 			ra(stack_a, 1, count);
 		size--;
-	}	
+	}
 }
 
-int	max_bits(t_stack *stack_a)
+static int	max_bits(t_stack *stack_a)
 {
 	int	bits_max;
 	int	bits_min;
 	int	big_aahh_number;
 	int	sma_aahh_number;
 
-	big_aahh_number = get_max(stack_a)->rank;	
+	big_aahh_number = get_max(stack_a)->rank;
 	sma_aahh_number = get_min(stack_a)->rank;
 	bits_max = 0;
 	bits_min = 0;
@@ -60,25 +58,32 @@ int	max_bits(t_stack *stack_a)
 	{
 		sma_aahh_number >>= 1;
 		bits_min++;
-	}	
+	}
 	if (bits_max >= bits_min)
 		return (bits_max);
 	else
 		return (bits_min);
 }
 
-
-void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
+static void	radix(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	int	bits;
 	int	bit;
 
 	bit = 0;
 	bits = max_bits(stack_a);
-	while ( bit <= bits)
+	while (bit <= bits)
 	{
 		pb_zeroes(stack_a, stack_b, count, bit);
 		take_back_zeroes_to_a(stack_a, stack_b, count);
 		bit++;
 	}
+}
+
+void	complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
+	double disorder)
+{
+	if (disorder == 0)
+		return ;
+	radix(stack_a, stack_b, count);
 }

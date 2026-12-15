@@ -6,14 +6,14 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/15 15:09:52 by timbert          ###   ########.fr        #
+#    Updated: 2026/12/15 20:27:50 by timbert          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME    = push_swap
 BONUS   = checker
 CC      = cc
-CFLAGS  = -Wall -Werror -Wextra
+CFLAGS  = -g -Wall -Werror -Wextra
 
 FT_DPRINTF_DIR = ft_dprintf
 GNL_DIR		   = get_next_line
@@ -36,7 +36,12 @@ SRCS_SHARED = ops_push.c\
 			  utils_ops.c\
 			  utils_other.c\
 			  utils_nodes.c\
-			  utils_parse_disorder.c
+			  utils_parse_disorder.c\
+			  disorder.c\
+			  error.c\
+			  utils_parse.c\
+			  atoi.c\
+			  position_bottom.c
 
 SRCS_BONUS = checker.c\
 			 $(GNL_DIR)/get_next_line.c \

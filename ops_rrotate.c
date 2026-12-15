@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:40:04 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/14 23:35:03 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 20:02:15 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ void	rrr(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	rra(stack_a, 0, count);
 	rrb(stack_b, 0, count);
+	ft_dprintf(1, "rrr\n");
+	count->rrr++;
 	if (count->print == 1)
 	{
 		ft_dprintf(1, "rrr\n");

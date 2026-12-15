@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 16:31:52 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 20:21:03 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	tmp_print(t_stack *stack) // A SUPPPRIMER ?
 	tmp = stack->head;
 	while (tmp)
 	{
-		ft_dprintf(1, "%d\n", tmp->value);
+		ft_dprintf(1, "%d rank = %d \n", tmp->value, tmp->rank);
 		tmp = tmp->next;
 	}
 }
@@ -36,9 +36,9 @@ static void	choose_algo(t_flags *flags, t_stack *stack_a,
 	else if (flags->algo == ALGO_MEDIUM)
 		medium_algo(stack_a, stack_b, count, disorder);
 	else if (flags->algo == ALGO_COMPLEX)
-		complex_algo(stack_a, stack_b, count);
+		complex_algo(stack_a, stack_b, count, disorder);
 	else
-		adaptive_algo(stack_a, stack_b, count);
+		adaptive_algo(stack_a, stack_b, count, disorder);
 }
 
 static int	base_algo(char **argv, int skip_args, t_flags *flags)

@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 16:33:08 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 20:23:50 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,15 +38,10 @@ typedef enum e_algo
 
 typedef struct s_node
 {
-	int				value;
-	int				rank;
-	int				position;
-	int				price;
-	int				above_median;
-	int				cheapest;
 	struct s_node	*prev;
 	struct s_node	*next;
-	struct s_node	*target;
+	int				value;
+	int				rank;
 }	t_node;
 
 typedef struct s_stack
@@ -105,25 +100,26 @@ void		ss(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 void		free_all_nodes(t_stack *stack);
 t_node		*new_node(int nb, t_stack *stack);
-int			get_position(t_node *node, t_stack *stack);
 void		get_rank(t_stack *stack);
 t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
 int			is_bottom(t_node *min, t_stack *stack);
 void		three_nb_sort(t_stack *stack, t_count *count);
+int			ft_strcmp(char *s1, char *s2);
 
 void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				double disorder);
 void		medium_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				double disorder);
-void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
+				double disorder);
+void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
+				double disorder);
 
 int			parse_flags(char **argv, t_flags *flags);
 void		print_bench(t_flags *flags, t_count *count, double disorder);
-int			ft_strcmp(char *s1, char *s2);
-long long	ft_atoi(const char *nptr);
-int			how_many_args(char **argv);
+
+long		ft_atoi(const char *nptr);
 int			skip_shit(char *argv);
 int			ft_strlen(char *a);
 int			atoi_stop(const char *a);
