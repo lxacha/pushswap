@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/14 22:25:06 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:09:26 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,9 +59,9 @@ static int	is_space(char c)
 	return (0);
 }
 // atoi related skips spaces newline carriage return and so on
-static long long	skip_start(const char *nptr, long long *neg)
+static long	skip_start(const char *nptr, long *neg)
 {
-	long long		i;
+	long		i;
 
 	i = 0;
 	while (is_space(nptr[i]))
@@ -75,12 +75,12 @@ static long long	skip_start(const char *nptr, long long *neg)
 	return (i);
 }
 // atoi related skips + - and retains if -
-long long	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
 	int		i;
 	int		y;
-	long long	converted;
-	long long		neg;
+	long	converted;
+	long		neg;
 
 	neg = 1;
 	y = 1;
@@ -90,6 +90,10 @@ long long	ft_atoi(const char *nptr)
 	{
 		converted = (converted * y) + nptr[i] - '0';
 		y = 10;
+		if (converted > 2147483648L)
+		{
+			return (LONG_MAX);
+		}
 		i++;
 	}
 	return (converted * neg);
@@ -139,8 +143,8 @@ int	atoi_stop(const char *a)
 {
 	int		i;
 	int		y;
-	long long	converted;
-	long long		neg;
+	long	converted;
+	long		neg;
 
 	neg = 1;
 	y = 1;
@@ -201,7 +205,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 				free(save_saved);
 				return (TRUE) ;
 			}	
-			if (ft_atoi(saved) >= 2147483647 || ft_atoi(saved) <= -2147483648)
+			if (ft_atoi(saved) > 2147483647 || ft_atoi(saved) < -2147483648)
 			{
 				free(save_saved);
 				return (TRUE) ;
