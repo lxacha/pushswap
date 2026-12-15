@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 20:41:03 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 23:38:12 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:19:00 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,13 @@
 void	simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	t_node	*min;
+	double	disorder;
 
-	if (is_unsorted(stack_a))
+	disorder = calculate_disorder(stack_a);
+	if (disorder != 0)
 	{
 		if (stack_a->size <= 3)
-			three_nb_a(stack_a, count);
+			three_nb_sort(stack_a, count);
 		else
 		{
 			while (stack_a && stack_a->head)

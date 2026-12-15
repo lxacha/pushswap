@@ -6,13 +6,13 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:05:03 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/06 23:40:35 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:19:00 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	three_nb_a(t_stack *stack, t_count *count)
+void	three_nb_sort(t_stack *stack, t_count *count)
 {
 	if (stack->size == 1)
 		return ;

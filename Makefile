@@ -6,7 +6,7 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/14 22:54:55 by timbert          ###   ########.fr        #
+#    Updated: 2026/12/15 15:09:52 by timbert          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,10 +27,7 @@ SRCS_PS = push_swap.c\
 		  bench.c\
 		  flags.c\
 		  utils_algo.c\
-		  utils_stack.c\
-		  complex_algo_move_utils.c\
-		  complex_algo_move.c\
-		  complex_algo_utils.c
+		  utils_stack.c
 
 SRCS_SHARED = ops_push.c\
 			  ops_rotate.c\
