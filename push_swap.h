@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 12:57:00 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:19:33 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,8 @@ typedef struct s_node
 {
 	int	value;
 	int	rank;
-	int	position;
-	int	price;	
-	int	above_median;
-	int	cheapest;
 	struct s_node		*prev;
 	struct s_node		*next;
-	struct s_node		*target;
 }	t_node;
 
 typedef struct s_stack
@@ -115,8 +110,8 @@ int			parse_flags(char **argv, t_flags *flags);
 void		print_bench(t_flags *flags, t_count *count, double disorder);
 
 long	ft_atoi(const char *nptr);
-int			how_many_args(char **argv);
 int			skip_shit(char *argv);
+//static long	skip_start(const char *nptr, long *neg);
 int			ft_strlen(char *a);
 int			atoi_stop(const char *a);
 char		*re_process(char *a);
@@ -129,15 +124,7 @@ int			*print_ranks(t_stack *stack);
 
 void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 double		calculate_disorder(t_stack *stack_a);
-void		set_target_nodes(t_stack *stack_a, t_stack *stack_b);
-void		get_positions(t_stack *stack);
-void		get_median(t_stack *stack);
-void		get_prices(t_stack *stack_b, t_stack *stack_a);
-void		get_cheapest(t_stack *stack_b);
 
-t_node		*return_cheapest(t_stack *stack_b);
-void		move_nodes(t_stack *stack_a, t_stack *stack_b, t_count *count);
-char		*temporary_print(t_stack *stack);
 void		tmp_print(t_stack *stack);
 
 void		radix(t_stack *stack_a, t_stack *stack_b, t_count *count);
