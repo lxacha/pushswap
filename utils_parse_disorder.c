@@ -6,58 +6,12 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 14:15:29 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:25:43 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	skip_shit(char *argv)
-{
-	int	index;
-	//int	value;
-
-	index = 0;
-	while(argv[index] != '\0')
-	{
-		if (argv[index] >= '0' && argv[index] <= '9')
-			return (FALSE);
-		if (argv[index] == '+' || argv[index] == '-' || argv[index] == ' ' || (argv[index] >= 9 && argv[index] <= 13 ))
-		{
-			index++;	
-			continue ;
-		}
-		else
-			return (TRUE);
-
-	}
-	return (FALSE);
-}
-// parsing related skips initial bullshit and if not valid argument
-
-// takes where atoi stops
-char	*re_process(char *a)
-{
-	char	*str_return;
-	int	index_start;
-	int	index_str_return;
-
-	index_start = 0;
-	index_str_return = 0;
-	str_return = malloc(ft_strlen(a) * sizeof(char));	
-	index_start = atoi_stop(a);
-
-	while (a[index_start] != '\0')
-	{
-		str_return[index_str_return] = a[index_start];
-		index_start++;
-		index_str_return++;
-	}
-	str_return[index_str_return] = '\0';
-	return (str_return);
-}
-
-//takes from where atoi stop and return rest of string
 int	from_args_to_list(char **argv, t_stack *stack)
 {
 	int		index;
