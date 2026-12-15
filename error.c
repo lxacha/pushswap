@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:54:19 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 13:54:37 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:51:24 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,4 +18,3 @@ int	error(t_stack *stack_a)
 	free_all_nodes(stack_a);
 	return (0);
 }
-

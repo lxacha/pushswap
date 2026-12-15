@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:39:07 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/13 15:43:44 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:15:37 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	get_len_stack(t_stack *stack)
 {
-	int		i;	
-	t_node		*tmp;
+	int		i;
+	t_node	*tmp;
 
 	i = 0;
 	tmp = stack->head;
@@ -23,21 +23,6 @@ int	get_len_stack(t_stack *stack)
 	{
 		tmp = tmp->next;
 		i++;
-	}
-	return  (i);
-}
-
-int	get_position(t_node *node, t_stack *stack)
-{
-	int		i;
-	t_node	*tmp;
-
-	i = 1;
-	tmp = stack->head;
-	while (tmp->value != node->value)
-	{
-		i++;
-		tmp = tmp->next;
 	}
 	return (i);
 }
@@ -92,11 +77,4 @@ t_node	*get_max(t_stack *stack)
 		node = node->next;
 	}
 	return (max);
-}
-
-int	is_bottom(t_node *node, t_stack *stack)
-{
-	if (get_position(node, stack) > (stack->size / 2))
-		return (1);
-	return (0);
 }

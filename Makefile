@@ -6,7 +6,7 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/15 14:11:12 by leolefeb         ###   ########.fr        #
+#    Updated: 2026/12/15 16:16:35 by leolefeb         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,7 +38,8 @@ SOURCES = algo_adaptive.c\
 		  disorder.c\
 		  error.c\
 		  utils_parse.c\
-		  atoi.c
+		  atoi.c\
+		  position_bottom.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

@@ -6,13 +6,14 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:26:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/14 16:45:30 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:07:02 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	take_back_zeroes_to_a(t_stack *stack_a, t_stack *stack_b, t_count *count)
+void	take_back_zeroes_to_a(t_stack *stack_a,
+		t_stack *stack_b, t_count *count)
 {
 	while (stack_b->head)
 	{
@@ -21,6 +22,7 @@ void	take_back_zeroes_to_a(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		pa(stack_b, stack_a, count);
 	}
 }
+
 void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
 {
 	int	size;
@@ -34,10 +36,10 @@ void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
 			if (stack_b->head->next)
 				rb(stack_b, 1, count);
 		}
-		else 
+		else
 			ra(stack_a, 1, count);
 		size--;
-	}	
+	}
 }
 
 int	max_bits(t_stack *stack_a)
@@ -47,26 +49,25 @@ int	max_bits(t_stack *stack_a)
 	int	big_aahh_number;
 	int	sma_aahh_number;
 
-	big_aahh_number = get_max(stack_a)->rank;	
+	big_aahh_number = get_max(stack_a)->rank;
 	sma_aahh_number = get_min(stack_a)->rank;
 	bits_max = 0;
 	bits_min = 0;
 	while (big_aahh_number != 0)
 	{
-		big_aahh_number >>= 1;	
+		big_aahh_number >>= 1;
 		bits_max++;
 	}
 	while (sma_aahh_number != 0)
 	{
 		sma_aahh_number >>= 1;
 		bits_min++;
-	}	
+	}
 	if (bits_max >= bits_min)
 		return (bits_max);
 	else
 		return (bits_min);
 }
-
 
 void	radix(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
@@ -75,7 +76,7 @@ void	radix(t_stack *stack_a, t_stack *stack_b, t_count *count)
 
 	bit = 0;
 	bits = max_bits(stack_a);
-	while ( bit <= bits)
+	while (bit <= bits)
 	{
 		pb_zeroes(stack_a, stack_b, count, bit);
 		take_back_zeroes_to_a(stack_a, stack_b, count);

@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 14:19:33 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:12:45 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,10 @@ typedef enum e_algo
 
 typedef struct s_node
 {
-	int	value;
-	int	rank;
-	struct s_node		*prev;
-	struct s_node		*next;
+	struct s_node	*prev;
+	struct s_node	*next;
+	int		value;
+	int		rank;
 }	t_node;
 
 typedef struct s_stack
@@ -96,7 +96,6 @@ void		sb(t_stack *stack_b, int i, t_count *count);
 void		ss(t_stack *stack_a, t_stack *stack_b, t_count *count);
 void		free_all_nodes(t_stack *stack);
 t_node		*new_node(int nb, t_stack *stack);
-int			get_position(t_node *node, t_stack *stack);
 void		get_rank(t_stack *stack);
 t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
@@ -109,7 +108,7 @@ void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 int			parse_flags(char **argv, t_flags *flags);
 void		print_bench(t_flags *flags, t_count *count, double disorder);
 
-long	ft_atoi(const char *nptr);
+long		ft_atoi(const char *nptr);
 int			skip_shit(char *argv);
 //static long	skip_start(const char *nptr, long *neg);
 int			ft_strlen(char *a);
@@ -126,14 +125,10 @@ void		complex_algo(t_stack *stack_a, t_stack *stack_b, t_count *count);
 double		calculate_disorder(t_stack *stack_a);
 
 void		tmp_print(t_stack *stack);
-
+int			max_bits(t_stack *stack_a);
 void		radix(t_stack *stack_a, t_stack *stack_b, t_count *count);
-void		pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit);
-void		take_back_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count);
-int		max_bits(t_stack *stack_a);
-// int	*linked_to_list(t_list **a, int nb_args);
-// t_list	*from_args_to_list(char **argv);
-// void	append_to_node(t_list **cursor, int value);
-// t_list	*create_node(int value);
-
+void		pb_zeroes(t_stack *stack_a, t_stack *stack_b,
+				t_count *count, int bit);
+void		take_back_zeroes(t_stack *stack_a,
+				t_stack *stack_b, t_count *count);
 #endif

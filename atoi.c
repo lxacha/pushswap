@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 14:09:19 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 14:21:30 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:13:21 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	atoi_stop(const char *a)
 	int		i;
 	int		y;
 	long	converted;
-	long		neg;
+	long	neg;
 
 	neg = 1;
 	y = 1;
@@ -60,7 +60,7 @@ long	ft_atoi(const char *nptr)
 	int		i;
 	int		y;
 	long	converted;
-	long		neg;
+	long	neg;
 
 	neg = 1;
 	y = 1;
