@@ -6,57 +6,75 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 20:15:58 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/16 20:45:25 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	re_step_args(t_stack *stack, char *saved, char *save_saved)
+int	state(char *a)
 {
-	while (ft_strlen(saved) != 0)
+	int	i;
+	int	state;
+
+	i = 0;
+	state = 3;
+	while (a[i])
 	{
-		if (skip_shit(saved) == TRUE)
-		{
-			free(save_saved);
-			return (TRUE);
+		if (a[i] == '-' || a[i] == '+')
+		{	
+			if (state != 0 && state != 1)
+				state = -1;
 		}
-		if (ft_atoi(saved) > 2147483647 || ft_atoi(saved) < -2147483648)
+		else if (a[i] >= '0'&& a[i] <= '9')	
 		{
-			free(save_saved);
-			return (TRUE);
+			if (state != 1)
+				state = 0;
 		}
-		push_back(new_node(ft_atoi(saved), stack), stack);
-		saved = re_process(saved);
-		free(save_saved);
-		save_saved = saved;
-		if (saved[0] == '\0')
-			break ;
+		else if ((a[i] >= 7 && a[i] <= 13 )|| a[i] == 32)
+			 state = 1;
+		else
+			return (2); 
+		i++;
 	}
-	return (FALSE);
+	return (state);
+}
+
+void	split_and_push(char *arg, t_stack *stack)
+{
+	int	i;
+	char	**split_arg;
+	i = 0;
+
+	split_arg = ft_split(arg, ' ');
+	while (split_arg[i])
+	{
+		push_back(new_node(ft_atoi(split_arg[i]), stack), stack);		
+		i++;	
+	}
+	i = 0;
+	while (split_arg[i])
+	{
+		free(split_arg[i]);
+		i++;
+	}
+	free(split_arg);
 }
 
 int	from_args_to_list(char **argv, t_stack *stack)
 {
-	int		index;
-	char	*saved;
-	char	*save_saved;
+	int	index;
 
 	index = 1;
 	while (argv[index])
 	{
-		if (skip_shit(argv[index]) == TRUE)
-			return (TRUE);
-		if (ft_atoi(argv[index]) > 2147483647
-			|| ft_atoi(argv[index]) < -2147483648)
-			return (TRUE);
-		push_back(new_node(ft_atoi(argv[index]), stack), stack);
-		saved = re_process(argv[index]);
-		save_saved = saved;
-		if (re_step_args(stack, saved, save_saved) == TRUE)
-			return (TRUE);
+		if (state(argv[index]) == 0)
+			push_back(new_node(ft_atoi(argv[index]), stack), stack);
+		if (state(argv[index]) == 1)
+			split_and_push(argv[index], stack);	
+		if (state(argv[index]) == 2)
+			return (TRUE);	
 		index++;
-		free(save_saved);
 	}
 	return (FALSE);
 }

@@ -6,7 +6,7 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/15 20:27:50 by timbert          ###   ########.fr        #
+#    Updated: 2026/12/16 20:17:06 by leolefeb         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,7 +41,8 @@ SRCS_SHARED = ops_push.c\
 			  error.c\
 			  utils_parse.c\
 			  atoi.c\
-			  position_bottom.c
+			  position_bottom.c\
+			  ft_substr.c
 
 SRCS_BONUS = checker.c\
 			 $(GNL_DIR)/get_next_line.c \

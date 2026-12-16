@@ -6,52 +6,57 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:57:51 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 15:09:18 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:23:57 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	skip_shit(char *argv)
+static size_t	ft_toklen(const char *s, char c)
 {
-	int	index;
+	size_t	ret;
 
-	index = 0;
-	while (argv[index] != '\0')
+	ret = 0;
+	while (*s)
 	{
-		if (argv[index] >= '0' && argv[index] <= '9')
-			return (FALSE);
-		if (argv[index] == '+' || argv[index] == '-'
-			|| argv[index] == ' '
-			|| (argv[index] >= 9 && argv[index] <= 13))
+		if (*s != c)
 		{
-			index++;
-			continue ;
+			++ret;
+			while (*s && *s != c)
+				++s;
 		}
 		else
-			return (TRUE);
+			++s;
 	}
-	return (FALSE);
+	return (ret);
 }
 
-char	*re_process(char *a)
+char	**ft_split(const char *s, char c)
 {
-	char		*str_return;
-	int			index_start;
-	int			index_str_return;
+	char	**ret;
+	size_t	i;
+	size_t	len;
 
-	index_start = 0;
-	index_str_return = 0;
-	str_return = malloc(ft_strlen(a) * sizeof(char));
-	index_start = atoi_stop(a);
-	while (a[index_start] != '\0')
+	if (!s)
+		return (0);
+	i = 0;
+	ret = malloc(sizeof(char *) * (ft_toklen(s, c) + 1));
+	if (!ret)
+		return (0);
+	while (*s)
 	{
-		str_return[index_str_return] = a[index_start];
-		index_start++;
-		index_str_return++;
+		if (*s != c)
+		{
+			len = 0;
+			while (*s && *s != c && ++len)
+				++s;
+			ret[i++] = ft_substr(s - len, 0, len);
+		}
+		else
+			++s;
 	}
-	str_return[index_str_return] = '\0';
-	return (str_return);
+	ret[i] = 0;
+	return (ret);
 }
 
 int	is_there_duplicates(t_stack *stack_a)
@@ -77,9 +82,9 @@ int	is_there_duplicates(t_stack *stack_a)
 	return (FALSE);
 }
 
-int	ft_strlen(char *a)
+size_t	ft_strlen(const char *a)
 {
-	int	index;
+	size_t	index;
 
 	index = 0;
 	while (a[index] != '\0')
