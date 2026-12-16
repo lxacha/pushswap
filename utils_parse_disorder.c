@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/16 20:45:25 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:09:33 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,19 +22,19 @@ int	state(char *a)
 	while (a[i])
 	{
 		if (a[i] == '-' || a[i] == '+')
-		{	
+		{
 			if (state != 0 && state != 1)
 				state = -1;
 		}
-		else if (a[i] >= '0'&& a[i] <= '9')	
+		else if (a[i] >= '0' && a[i] <= '9')
 		{
 			if (state != 1)
 				state = 0;
 		}
-		else if ((a[i] >= 7 && a[i] <= 13 )|| a[i] == 32)
-			 state = 1;
+		else if ((a[i] >= 7 && a[i] <= 13) || a[i] == 32)
+			state = 1;
 		else
-			return (2); 
+			return (2);
 		i++;
 	}
 	return (state);
@@ -42,15 +42,15 @@ int	state(char *a)
 
 void	split_and_push(char *arg, t_stack *stack)
 {
-	int	i;
+	int		i;
 	char	**split_arg;
-	i = 0;
 
+	i = 0;
 	split_arg = ft_split(arg, ' ');
 	while (split_arg[i])
 	{
-		push_back(new_node(ft_atoi(split_arg[i]), stack), stack);		
-		i++;	
+		push_back(new_node(ft_atoi(split_arg[i]), stack), stack);
+		i++;
 	}
 	i = 0;
 	while (split_arg[i])
@@ -71,9 +71,9 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		if (state(argv[index]) == 0)
 			push_back(new_node(ft_atoi(argv[index]), stack), stack);
 		if (state(argv[index]) == 1)
-			split_and_push(argv[index], stack);	
+			split_and_push(argv[index], stack);
 		if (state(argv[index]) == 2)
-			return (TRUE);	
+			return (TRUE);
 		index++;
 	}
 	return (FALSE);

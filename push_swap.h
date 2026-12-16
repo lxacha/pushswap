@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/16 20:24:37 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:10:36 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,7 @@ void		print_bench(t_flags *flags, t_count *count, double disorder);
 long		ft_atoi(const char *nptr);
 char		**ft_split(const char *s, char c);
 char		*ft_substr(const char *s, unsigned int start, size_t len);
-size_t			ft_strlen(const char *a);
+size_t		ft_strlen(const char *a);
 int			atoi_stop(const char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);

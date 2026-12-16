@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:17:25 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 20:19:25 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/16 21:10:16 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ static void	take_back_zeroes_to_a(t_stack *stack_a,
 	}
 }
 
-static void	pb_zeroes(t_stack *stack_a, t_stack *stack_b, t_count *count, int bit)
+static void	pb_zeroes(t_stack *stack_a, t_stack *stack_b,
+			t_count *count, int bit)
 {
 	int	size;
 
