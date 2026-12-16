@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/16 21:39:38 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:48:43 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	state(char *a)
 	state = 3;
 	while (a[i])
 	{
-		if (a[i] == '-' || a[i] == '+')
+		if ((a[i] == '-' || a[i] == '+') && (a[i+1] >= '0' && a[i+1] <= '9'))
 		{
 			if (state != 0 && state != 1)
 				state = -1;
@@ -49,7 +49,8 @@ void	split_and_push(char *arg, t_stack *stack)
 	split_arg = ft_split(arg, ' ');
 	while (split_arg[i])
 	{
-		push_back(new_node(ft_atoi(split_arg[i]), stack), stack);
+		if (state(split_arg[i]) == 0)
+			push_back(new_node(ft_atoi(split_arg[i]), stack), stack);
 		i++;
 	}
 	i = 0;
