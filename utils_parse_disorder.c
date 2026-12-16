@@ -6,28 +6,39 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/16 21:54:50 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:37:35 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+int	mega_long_condition(char *a, int i)
+{
+	if ((a[i] == '-' || a[i] == '+')
+		&& (a[i + 1] >= '0' && a[i + 1] <= '9'))
+	{
+		if (i > 0 && !((a[i - 1] >= 7 && a[i - 1] <= 13)
+				|| a[i - 1] == 32))
+			return (-1);
+		return (1);
+	}
+	return (0);
+}
+
 int	state(char *a)
 {
 	int	i;
 	int	state;
+	int	res;
 
 	i = 0;
 	state = 3;
 	while (a[i])
 	{
-		if ((a[i] == '-' || a[i] == '+')
-			&& (a[i + 1] >= '0' && a[i + 1] <= '9'))
-		{
-			if (state != 0 && state != 1)
-				state = -1;
-		}
-		else if (a[i] >= '0' && a[i] <= '9')
+		res = mega_long_condition(a, i);
+		if (res == -1)
+			return (-1);
+		else if (res == 1 || (a[i] >= '0' && a[i] <= '9'))
 		{
 			if (state != 1)
 				state = 0;
@@ -41,7 +52,7 @@ int	state(char *a)
 	return (state);
 }
 
-void	split_and_push(char *arg, t_stack *stack)
+int	split_and_push(char *arg, t_stack *stack)
 {
 	int		i;
 	char	**split_arg;
@@ -52,6 +63,11 @@ void	split_and_push(char *arg, t_stack *stack)
 	{
 		if (state(split_arg[i]) == 0)
 			push_back(new_node(ft_atoi(split_arg[i]), stack), stack);
+		else
+		{
+			free(split_arg);
+			return (TRUE);
+		}
 		i++;
 	}
 	i = 0;
@@ -61,6 +77,7 @@ void	split_and_push(char *arg, t_stack *stack)
 		i++;
 	}
 	free(split_arg);
+	return (FALSE);
 }
 
 int	from_args_to_list(char **argv, t_stack *stack)
@@ -73,7 +90,8 @@ int	from_args_to_list(char **argv, t_stack *stack)
 		if (state(argv[index]) == 0)
 			push_back(new_node(ft_atoi(argv[index]), stack), stack);
 		if (state(argv[index]) == 1)
-			split_and_push(argv[index], stack);
+			if (split_and_push(argv[index], stack) == TRUE)
+				return (TRUE);
 		if (state(argv[index]) == 2 || state(argv[index]) == 3
 			|| state(argv[index]) == -1)
 			return (TRUE);
