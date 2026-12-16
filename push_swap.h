@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/16 21:10:36 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:24:26 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,6 +119,7 @@ void		adaptive_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
 int			parse_flags(char **argv, t_flags *flags);
 void		print_bench(t_flags *flags, t_count *count, double disorder);
 
+void		ft_bzero(void *s, size_t n);
 long		ft_atoi(const char *nptr);
 char		**ft_split(const char *s, char c);
 char		*ft_substr(const char *s, unsigned int start, size_t len);
