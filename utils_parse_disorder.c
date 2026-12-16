@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/16 21:09:33 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:39:38 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,8 @@ int	from_args_to_list(char **argv, t_stack *stack)
 			push_back(new_node(ft_atoi(argv[index]), stack), stack);
 		if (state(argv[index]) == 1)
 			split_and_push(argv[index], stack);
-		if (state(argv[index]) == 2)
+		if (state(argv[index]) == 2 || state(argv[index]) == 3
+			|| state(argv[index]) == -1)
 			return (TRUE);
 		index++;
 	}
