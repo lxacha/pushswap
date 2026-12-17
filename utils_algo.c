@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:05:03 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 20:15:23 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:50:02 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,21 +37,4 @@ void	three_nb_sort(t_stack *stack, t_count *count)
 				sa(stack, 1, count);
 		}
 	}
-}
-
-int	is_unsorted(t_stack *stack)
-{
-	t_node	*tmp;
-
-	if (stack && stack->head->next)
-	{
-		tmp = stack->head;
-		while (tmp && tmp->next != NULL)
-		{
-			if (tmp->value > tmp->next->value)
-				return (1);
-			tmp = tmp->next;
-		}
-	}
-	return (0);
 }
