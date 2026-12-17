@@ -6,24 +6,11 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/16 23:48:29 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:36:17 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	tmp_print(t_stack *stack) // A SUPPPRIMER ?
-{
-	t_node	*tmp;
-
-	ft_dprintf(1, "\n");
-	tmp = stack->head;
-	while (tmp)
-	{
-		ft_dprintf(1, "%d rank = %d \n", tmp->value, tmp->rank);
-		tmp = tmp->next;
-	}
-}
 
 static void	choose_algo(t_flags *flags, t_stack *stack_a,
 		t_stack *stack_b, t_count *count)
