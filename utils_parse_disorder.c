@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/17 19:11:28 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:18:35 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ int	max_min(char *a)
 		return (2);
 	return (1);
 }
-
 
 int	mega_long_condition(char *a, int i)
 {
