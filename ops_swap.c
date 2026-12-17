@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:40:10 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/15 20:13:07 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 15:06:42 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,10 @@ void	sa(t_stack *stack_a, int i, t_count *count)
 		stack_a->tail = node;
 	stack_a->head->next = node;
 	stack_a->head->prev = NULL;
-	if (i > 0 && count->print == 1)
-	{
-		ft_dprintf(1, "sa\n");
+	if (i > 0)
 		count->sa++;
-	}
+	if (i > 0 && count->print == 1)
+		ft_dprintf(1, "sa\n");
 }
 
 void	sb(t_stack *stack_b, int i, t_count *count)
@@ -50,20 +49,17 @@ void	sb(t_stack *stack_b, int i, t_count *count)
 		stack_b->tail = node;
 	stack_b->head->next = node;
 	stack_b->head->prev = NULL;
-	if (i > 0 && count->print == 1)
-	{
-		ft_dprintf(1, "sb\n");
+	if (i > 0)
 		count->sb++;
-	}
+	if (i > 0 && count->print == 1)
+		ft_dprintf(1, "sb\n");
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
 	sa(stack_a, 0, count);
 	sb(stack_b, 0, count);
+	count->ss++;
 	if (count->print == 1)
-	{
 		ft_dprintf(1, "ss\n");
-		count->ss++;
-	}
 }

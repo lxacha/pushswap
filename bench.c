@@ -6,13 +6,13 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:08:11 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/07 00:34:45 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 15:18:05 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	calcul_total_ops(t_count *count)
+void	calcul_total_ops(t_count *count)
 {
 	count->total = (count->pa + count->pb + count->ra + count->rb + count->rr
 			+ count->rra + count->rrb + count->rrr

@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:51:35 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/17 14:36:17 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:37:06 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,8 @@ static int	base_algo(char **argv, int skip_args, t_flags *flags)
 		return (error(&stack_a, &stack_b));
 	disorder = calculate_disorder(&stack_a);
 	get_rank(&stack_a);
-	count.print = 1;
+	if (flags->bench == 0)
+		count.print = 1;
 	choose_algo(flags, &stack_a, &stack_b, &count);
 	if (flags->bench == 1)
 		print_bench(flags, &count, disorder);
@@ -57,7 +58,7 @@ int	main(int argc, char **argv)
 	t_flags	flags;
 	int		skip_args;
 
-	flags = (t_flags){0, 0};
+	ft_bzero(&flags, sizeof(t_flags));
 	skip_args = parse_flags(argv, &flags);
 	if (skip_args == -1)
 	{
