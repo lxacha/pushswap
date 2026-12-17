@@ -6,11 +6,19 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/16 22:37:35 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:11:28 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	max_min(char *a)
+{
+	if (ft_atoi(a) > 2147483647 || ft_atoi(a) < -2147483648)
+		return (2);
+	return (1);
+}
+
 
 int	mega_long_condition(char *a, int i)
 {
@@ -61,10 +69,11 @@ int	split_and_push(char *arg, t_stack *stack)
 	split_arg = ft_split(arg, ' ');
 	while (split_arg[i])
 	{
-		if (state(split_arg[i]) == 0)
+		if (state(split_arg[i]) == 0 && max_min(split_arg[i]) == 1)
 			push_back(new_node(ft_atoi(split_arg[i]), stack), stack);
 		else
 		{
+			free_args(split_arg);
 			free(split_arg);
 			return (TRUE);
 		}
@@ -87,13 +96,13 @@ int	from_args_to_list(char **argv, t_stack *stack)
 	index = 1;
 	while (argv[index])
 	{
-		if (state(argv[index]) == 0)
+		if (state(argv[index]) == 0 && max_min(argv[index]) == 1)
 			push_back(new_node(ft_atoi(argv[index]), stack), stack);
 		if (state(argv[index]) == 1)
 			if (split_and_push(argv[index], stack) == TRUE)
 				return (TRUE);
 		if (state(argv[index]) == 2 || state(argv[index]) == 3
-			|| state(argv[index]) == -1)
+			|| state(argv[index]) == -1 || max_min(argv[index]) == 2)
 			return (TRUE);
 		index++;
 	}

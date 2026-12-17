@@ -6,14 +6,14 @@
 #    By: timbert <timbert@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/23 21:03:11 by leolefeb          #+#    #+#              #
-#    Updated: 2026/12/17 15:42:00 by timbert          ###   ########.fr        #
+#    Updated: 2026/12/17 19:02:23 by leolefeb         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME    = push_swap
 BONUS   = checker
 CC      = cc
-CFLAGS  = -Wall -Werror -Wextra
+CFLAGS  = -g -Wall -Werror -Wextra
 
 FT_DPRINTF_DIR = ft_dprintf
 GNL_DIR		   = get_next_line

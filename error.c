@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:54:19 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/15 20:01:23 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:11:56 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,3 +19,16 @@ int	error(t_stack *stack_a, t_stack *stack_b)
 	free_all_nodes(stack_b);
 	return (0);
 }
+
+void	free_args(char **args)
+{
+	int	i;
+
+	i = 0;
+	while (args[i])
+	{
+		free(args[i]);
+		i++;
+	}
+}
+

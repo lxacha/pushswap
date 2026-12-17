@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/17 15:32:17 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:12:43 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,6 +119,7 @@ int			parse_flags(char **argv, t_flags *flags);
 void		print_bench(t_flags *flags, t_count *count, double disorder);
 void		calcul_total_ops(t_count *count);
 
+void		free_args(char **args);
 void		ft_bzero(void *s, size_t n);
 long		ft_atoi(const char *nptr);
 char		**ft_split(const char *s, char c);
