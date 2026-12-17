@@ -6,14 +6,13 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/16 23:24:26 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:39:51 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-//Remplacer par bool ?
 # ifndef TRUE
 #  define TRUE 1
 # endif
@@ -124,7 +123,6 @@ long		ft_atoi(const char *nptr);
 char		**ft_split(const char *s, char c);
 char		*ft_substr(const char *s, unsigned int start, size_t len);
 size_t		ft_strlen(const char *a);
-int			atoi_stop(const char *a);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 int			error(t_stack *stack_a, t_stack *stack_b);
