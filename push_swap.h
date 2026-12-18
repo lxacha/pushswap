@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/17 19:12:43 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 02:28:46 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,7 @@ void		sa(t_stack *stack_a, int i, t_count *count);
 void		sb(t_stack *stack_b, int i, t_count *count);
 void		ss(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
+int			is_space_only(char *a);
 void		free_all_nodes(t_stack *stack);
 t_node		*new_node(int nb, t_stack *stack);
 void		get_rank(t_stack *stack);

@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/17 19:18:35 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 02:28:15 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,10 @@ int	split_and_push(char *arg, t_stack *stack)
 	char	**split_arg;
 
 	i = 0;
-	split_arg = ft_split(arg, ' ');
+	if (is_space_only(arg) == FALSE)
+		split_arg = ft_split(arg, ' ');
+	else
+		return (TRUE);
 	while (split_arg[i])
 	{
 		if (state(split_arg[i]) == 0 && max_min(split_arg[i]) == 1)
@@ -79,11 +82,7 @@ int	split_and_push(char *arg, t_stack *stack)
 		i++;
 	}
 	i = 0;
-	while (split_arg[i])
-	{
-		free(split_arg[i]);
-		i++;
-	}
+	free_args(split_arg);
 	free(split_arg);
 	return (FALSE);
 }

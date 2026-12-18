@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:54:19 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/18 01:53:59 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 02:27:44 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,25 @@ void	free_args(char **args)
 		free(args[i]);
 		i++;
 	}
+}
+
+int	is_space_only(char *a)
+{
+	int	i;
+	int	state;
+
+	state = 0;
+	i = 0;
+	while (a[i] != '\0')
+	{
+		if (a[i] == 32 && state != 2)
+			state = 1;
+		else
+			state = 2;
+		i++;
+	}
+	if (state == 1)
+		return (TRUE);
+	else
+		return (FALSE);
 }
