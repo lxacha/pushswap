@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:16:08 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/14 23:53:05 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/18 16:10:31 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,9 +77,9 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return (0);
-	stack_a = (t_stack){NULL, NULL, 0};
-	stack_b = (t_stack){NULL, NULL, 0};
-	count = (t_count){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	ft_bzero(&stack_a, sizeof(t_stack));
+	ft_bzero(&stack_b, sizeof(t_stack));
+	ft_bzero(&count, sizeof(t_count));
 	if (from_args_to_list(argv, &stack_a) == TRUE)
 		return (error(&stack_a, &stack_b));
 	if (is_there_duplicates(&stack_a) == TRUE)

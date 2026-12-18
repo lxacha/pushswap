@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:39:07 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/16 23:28:01 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/18 16:57:46 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,4 @@ t_node	*get_max(t_stack *stack)
 		node = node->next;
 	}
 	return (max);
-}
-
-void	ft_bzero(void *s, size_t n)
-{
-	unsigned char	*ptr;
-
-	ptr = (unsigned char *)s;
-	while (n--)
-		*ptr++ = 0;
 }

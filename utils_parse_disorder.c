@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:10:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/18 02:28:15 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:25:37 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	max_min(char *a)
 {
-	if (ft_atoi(a) > 2147483647 || ft_atoi(a) < -2147483648)
+	if (parsing_atoi(a) > 2147483647 || parsing_atoi(a) < -2147483648)
 		return (2);
 	return (1);
 }
@@ -72,7 +72,7 @@ int	split_and_push(char *arg, t_stack *stack)
 	while (split_arg[i])
 	{
 		if (state(split_arg[i]) == 0 && max_min(split_arg[i]) == 1)
-			push_back(new_node(ft_atoi(split_arg[i]), stack), stack);
+			push_back(new_node(parsing_atoi(split_arg[i]), stack), stack);
 		else
 		{
 			free_args(split_arg);
@@ -95,7 +95,7 @@ int	from_args_to_list(char **argv, t_stack *stack)
 	while (argv[index])
 	{
 		if (state(argv[index]) == 0 && max_min(argv[index]) == 1)
-			push_back(new_node(ft_atoi(argv[index]), stack), stack);
+			push_back(new_node(parsing_atoi(argv[index]), stack), stack);
 		if (state(argv[index]) == 1)
 			if (split_and_push(argv[index], stack) == TRUE)
 				return (TRUE);

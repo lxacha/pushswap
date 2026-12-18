@@ -3,60 +3,60 @@
 /*                                                        :::      ::::::::   */
 /*   utils_parse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:57:51 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/16 20:23:57 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:52:17 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static size_t	ft_toklen(const char *s, char c)
+static int	is_space(char c)
 {
-	size_t	ret;
-
-	ret = 0;
-	while (*s)
-	{
-		if (*s != c)
-		{
-			++ret;
-			while (*s && *s != c)
-				++s;
-		}
-		else
-			++s;
-	}
-	return (ret);
+	if (c == 32 || (c >= 9 && c <= 13))
+		return (1);
+	return (0);
 }
 
-char	**ft_split(const char *s, char c)
+static long	skip_start(const char *nptr, long *neg)
 {
-	char	**ret;
-	size_t	i;
-	size_t	len;
+	long long		i;
 
-	if (!s)
-		return (0);
 	i = 0;
-	ret = malloc(sizeof(char *) * (ft_toklen(s, c) + 1));
-	if (!ret)
-		return (0);
-	while (*s)
+	while (is_space(nptr[i]))
+		i++;
+	if (nptr[i] == '-' || nptr[i] == '+')
 	{
-		if (*s != c)
-		{
-			len = 0;
-			while (*s && *s != c && ++len)
-				++s;
-			ret[i++] = ft_substr(s - len, 0, len);
-		}
-		else
-			++s;
+		if (nptr[i] == '-')
+			*neg = -1;
+		i++;
 	}
-	ret[i] = 0;
-	return (ret);
+	return (i);
+}
+
+long	parsing_atoi(const char *nptr)
+{
+	int		i;
+	int		y;
+	long	converted;
+	long	neg;
+
+	neg = 1;
+	y = 1;
+	converted = 0;
+	i = skip_start(nptr, &neg);
+	while (nptr[i] >= 48 && nptr[i] <= 57)
+	{
+		converted = (converted * y) + nptr[i] - '0';
+		y = 10;
+		if (converted > 2147483648L)
+		{
+			return (LONG_MAX);
+		}
+		i++;
+	}
+	return (converted * neg);
 }
 
 int	is_there_duplicates(t_stack *stack_a)
@@ -80,14 +80,4 @@ int	is_there_duplicates(t_stack *stack_a)
 		cursor2 = cursor1->next;
 	}
 	return (FALSE);
-}
-
-size_t	ft_strlen(const char *a)
-{
-	size_t	index;
-
-	index = 0;
-	while (a[index] != '\0')
-		index++;
-	return (index);
 }

@@ -6,13 +6,13 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 16:37:11 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/14 17:04:29 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/18 16:47:28 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static size_t	ft_strlen(const char *s)
+static size_t	gnl_strlen(const char *s)
 {
 	size_t	i;
 
@@ -22,7 +22,7 @@ static size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-static char	*ft_strcat(char *dest, char *s1, char *s2)
+static char	*gnl_strcat(char *dest, char *s1, char *s2)
 {
 	size_t	i;
 	size_t	j;
@@ -46,21 +46,21 @@ static char	*ft_strcat(char *dest, char *s1, char *s2)
 	return (dest);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+char	*gnl_strjoin(char *s1, char *s2)
 {
 	size_t	len;
 	char	*tmp;
 
 	if (!s2)
 		return (NULL);
-	len = (ft_strlen(s1) + ft_strlen(s2));
+	len = (gnl_strlen(s1) + gnl_strlen(s2));
 	tmp = malloc(sizeof (char) * (len + 1));
 	if (!tmp)
 	{
 		free (s1);
 		return (NULL);
 	}
-	ft_strcat(tmp, s1, s2);
+	gnl_strcat(tmp, s1, s2);
 	free (s1);
 	return (tmp);
 }
@@ -72,7 +72,7 @@ char	*str_cut(char *str, int n)
 	size_t	len;
 
 	i = 0;
-	len = (ft_strlen(str) - n);
+	len = (gnl_strlen(str) - n);
 	if (len == 0)
 	{
 		free (str);

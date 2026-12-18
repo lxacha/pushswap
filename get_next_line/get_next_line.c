@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 16:32:40 by timbert           #+#    #+#             */
-/*   Updated: 2026/11/22 20:12:47 by timbert          ###   ########.fr       */
+/*   Updated: 2026/12/18 16:47:36 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static char	*read_to_stock(int fd, char *stock, char *buf)
 		}
 		buf[ret] = '\0';
 		if (ret > 0)
-			stock = ft_strjoin(stock, buf);
+			stock = gnl_strjoin(stock, buf);
 		if (!stock)
 			return (NULL);
 	}

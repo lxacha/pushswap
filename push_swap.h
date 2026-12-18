@@ -6,7 +6,7 @@
 /*   By: timbert <timbert@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:56:14 by timbert           #+#    #+#             */
-/*   Updated: 2026/12/18 02:28:46 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:59:13 by timbert          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # endif
 
 # include "ft_dprintf/ft_dprintf.h"
+# include "libft/libft.h"
 # include <stddef.h>
 # include <stdlib.h>
 # include <limits.h>
@@ -105,7 +106,6 @@ t_node		*get_min(t_stack *stack);
 t_node		*get_max(t_stack *stack);
 int			is_bottom(t_node *min, t_stack *stack);
 void		three_nb_sort(t_stack *stack, t_count *count);
-int			ft_strcmp(char *s1, char *s2);
 
 void		simple_algo(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				double disorder);
@@ -121,11 +121,7 @@ void		print_bench(t_flags *flags, t_count *count, double disorder);
 void		calcul_total_ops(t_count *count);
 
 void		free_args(char **args);
-void		ft_bzero(void *s, size_t n);
-long		ft_atoi(const char *nptr);
-char		**ft_split(const char *s, char c);
-char		*ft_substr(const char *s, unsigned int start, size_t len);
-size_t		ft_strlen(const char *a);
+long		parsing_atoi(const char *nptr);
 int			from_args_to_list(char **argv, t_stack *stack);
 int			is_there_duplicates(t_stack *stack_a);
 int			error(t_stack *stack_a, t_stack *stack_b);
